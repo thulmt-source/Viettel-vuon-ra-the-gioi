@@ -1,4 +1,4 @@
-import { Pause, Play, RotateCcw } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 import { LAUNCHED_MARKETS, TIMELINE_TICKS } from '../../data/viettelData';
 
 interface TimelineRailProps {
@@ -6,9 +6,7 @@ interface TimelineRailProps {
   currentYear: number;
   launchedCount: number;
   hasPreLaunch: boolean;
-  isPlaying: boolean;
   onScrub: (nextProgress: number) => void;
-  onTogglePlay: () => void;
   onReplay: () => void;
 }
 
@@ -17,9 +15,7 @@ export function TimelineRail({
   currentYear,
   launchedCount,
   hasPreLaunch,
-  isPlaying,
   onScrub,
-  onTogglePlay,
   onReplay,
 }: TimelineRailProps) {
   const clamped = Math.max(0, Math.min(1, progress));
@@ -31,34 +27,23 @@ export function TimelineRail({
       aria-label="Trục thời gian hành trình mở rộng Viettel"
     >
       <div className="max-w-[1440px] mx-auto flex items-center gap-3 sm:gap-5">
-        {/* Playback controls — compact, never auto-plays */}
-        <div className="flex items-center gap-1 shrink-0">
-          <button
-            type="button"
-            onClick={onTogglePlay}
-            aria-label={isPlaying ? 'Tạm dừng hành trình' : 'Phát hành trình'}
-            title={isPlaying ? 'Tạm dừng' : 'Phát'}
-            className="w-9 h-9 sm:w-8 sm:h-8 min-w-[36px] min-h-[36px] rounded-full flex items-center justify-center border border-neutral-300/90 text-[#17181A] hover:border-[#EE0033] hover:text-[#EE0033] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#EE0033]"
-          >
-            {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
-          </button>
-          <button
-            type="button"
-            onClick={onReplay}
-            aria-label="Xem lại từ đầu"
-            title="Xem lại"
-            className="w-9 h-9 sm:w-8 sm:h-8 min-w-[36px] min-h-[36px] rounded-full flex items-center justify-center text-[#555961] hover:text-[#EE0033] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#EE0033]"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-          </button>
-        </div>
+        {/* Replay only (play button removed per editorial spec) */}
+        <button
+          type="button"
+          onClick={onReplay}
+          aria-label="Xem lại từ đầu"
+          title="Xem lại từ đầu"
+          className="w-8 h-8 min-w-[32px] min-h-[32px] shrink-0 rounded-full flex items-center justify-center border border-neutral-300/90 text-[#555961] hover:border-[#EE0033] hover:text-[#EE0033] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#EE0033]"
+        >
+          <RotateCcw className="w-3.5 h-3.5" />
+        </button>
 
         {/* Horizontal slim timeline rail */}
         <div className="relative flex-1 min-w-0 pt-1 pb-4">
           {/* Base hairline track */}
           <div className="relative h-[2px] w-full bg-neutral-200 rounded-full">
             <div
-              className="absolute inset-y-0 left-0 bg-[#EE0033] rounded-full"
+              className="absolute inset-y-0 left-0 bg-[#F36F21] rounded-full"
               style={{ width: `${fillPercent}%` }}
             />
 
@@ -80,21 +65,21 @@ export function TimelineRail({
                   title={`${tick.label}: ${tick.tooltip}`}
                   aria-label={`Đi tới năm ${tick.label}`}
                   style={{ left: `${tick.progress * 100}%` }}
-                  className={`absolute -translate-x-1/2 -top-[5px] flex flex-col items-center group cursor-pointer focus-visible:outline-2 focus-visible:outline-[#EE0033] rounded ${
+                  className={`absolute -translate-x-1/2 -top-[5px] flex flex-col items-center group cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F36F21] rounded ${
                     isMajorMobile ? 'flex' : 'hidden md:flex'
                   }`}
                 >
                   <span
                     className={`w-[7px] h-[7px] rounded-full border transition-colors ${
                       reached
-                        ? 'bg-[#EE0033] border-white'
-                        : 'bg-white border-neutral-400 group-hover:border-[#EE0033]'
+                        ? 'bg-[#F36F21] border-white'
+                        : 'bg-white border-neutral-400 group-hover:border-[#F36F21]'
                     }`}
                   />
                   <span
                     className={`mt-1.5 text-[10px] sm:text-[10.5px] vgm-tabular whitespace-nowrap transition-colors ${
                       currentYear === tick.year
-                        ? 'font-semibold text-[#EE0033]'
+                        ? 'font-semibold text-[#D95D14]'
                         : reached
                           ? 'text-[#17181A]'
                           : 'text-[#7C828B] group-hover:text-[#17181A]'
@@ -129,7 +114,7 @@ export function TimelineRail({
             <span>/{LAUNCHED_MARKETS.length} đã khai trương</span>
           </div>
           {hasPreLaunch && (
-            <div className="hidden sm:block text-[10.5px] text-[#B80027] leading-tight">
+            <div className="hidden sm:block text-[10.5px] text-[#C85310] leading-tight">
               +1 đã cấp phép (Dominica)
             </div>
           )}

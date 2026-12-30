@@ -252,7 +252,7 @@ function splitExtrudeTopAndSides(
   return { topGeo, sideGeo };
 }
 
-/** Procedural soft radial glow sprite texture for signal orb & origin hub (zero external assets) */
+/** Procedural soft neutral-white radial glow sprite for hub & leading arc dot */
 function createGlowSpriteTexture(): THREE.CanvasTexture {
   const size = 128;
   const canvas = document.createElement('canvas');
@@ -261,10 +261,9 @@ function createGlowSpriteTexture(): THREE.CanvasTexture {
   const ctx = canvas.getContext('2d')!;
   const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
   grad.addColorStop(0.0, 'rgba(255, 255, 255, 1.0)');
-  grad.addColorStop(0.18, 'rgba(255, 232, 236, 0.95)');
-  grad.addColorStop(0.4, 'rgba(238, 0, 51, 0.58)');
-  grad.addColorStop(0.72, 'rgba(238, 0, 51, 0.16)');
-  grad.addColorStop(1.0, 'rgba(238, 0, 51, 0.0)');
+  grad.addColorStop(0.24, 'rgba(255, 255, 255, 0.85)');
+  grad.addColorStop(0.55, 'rgba(255, 255, 255, 0.28)');
+  grad.addColorStop(1.0, 'rgba(255, 255, 255, 0.0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
   const tex = new THREE.CanvasTexture(canvas);
@@ -697,13 +696,14 @@ export function ThreeExtrudedMap(props: ThreeExtrudedMapProps) {
 
       const isPreLaunch = market.current_status_code === 'LICENSED_PRE_LAUNCH';
 
-      const baseTopColor = isPreLaunch ? 0xf2ccd5 : 0xee0033;
-      const baseSideColor = isPreLaunch ? 0xcc7589 : 0xa60024;
+      // Destination markets use Viettel Brand Orange (#F36F21); pre-launch uses soft orange tint (#FAD6BE)
+      const baseTopColor = isPreLaunch ? 0xfad6be : 0xf36f21;
+      const baseSideColor = isPreLaunch ? 0xd47d44 : 0xb84d10;
 
       const topMat = track(
         new THREE.MeshStandardMaterial({
           color: baseTopColor,
-          emissive: isPreLaunch ? 0x45121e : 0x40000d,
+          emissive: isPreLaunch ? 0x3b1f0c : 0x3a1804,
           emissiveIntensity: 0.12,
           roughness: isPreLaunch ? 0.9 : 0.86,
           metalness: 0.0,
@@ -754,9 +754,9 @@ export function ThreeExtrudedMap(props: ThreeExtrudedMapProps) {
         const edgeGeo = track(new THREE.EdgesGeometry(mSplit.topGeo, 28));
         edgeMat = track(
           new THREE.LineBasicMaterial({
-            color: 0xee0033,
+            color: 0xf36f21,
             transparent: true,
-            opacity: 0.8,
+            opacity: 0.85,
           }),
         );
         const edgeLines = new THREE.LineSegments(edgeGeo, edgeMat);
@@ -803,16 +803,17 @@ export function ThreeExtrudedMap(props: ThreeExtrudedMapProps) {
     const hubHaloMat = track(
       new THREE.SpriteMaterial({
         map: glowTex,
+        color: 0xee0033,
         transparent: true,
         depthWrite: false,
-        opacity: 0.92,
+        opacity: 0.72,
       }),
     );
     const hubHalo = new THREE.Sprite(hubHaloMat);
     hubHalo.scale.set(2.1, 2.1, 1);
     hubGroup.add(hubHalo);
 
-    const rippleRingGeo = track(new THREE.RingGeometry(0.75, 0.9, 48));
+    const rippleRingGeo = track(new THREE.RingGeometry(0.92, 1.0, 64));
     rippleRingGeo.rotateX(-Math.PI / 2);
 
     const originRipples: Array<{ mesh: THREE.Mesh; mat: THREE.MeshBasicMaterial; phase: number }> = [];
@@ -833,23 +834,25 @@ export function ThreeExtrudedMap(props: ThreeExtrudedMapProps) {
     }
     scene.add(hubGroup);
 
-    // --- 7. 3D Curved Luminous Telecom Arcs + Traveling Orbs + Arrival Ripples ---
+    // --- 7. Slender Hairline 3D Arc Lines + Leading Signal Dot + 3-Ring Telecom Waves ---
+    interface RippleRingItem {
+      mesh: THREE.Mesh;
+      mat: THREE.MeshBasicMaterial;
+      phase: number;
+    }
+
     interface ArcEntry {
       market: MarketRecord;
       curve: THREE.QuadraticBezierCurve3;
-      coreMesh: THREE.Mesh;
-      coreGeo: THREE.TubeGeometry;
-      coreMat: THREE.MeshBasicMaterial;
-      haloMesh: THREE.Mesh;
-      haloGeo: THREE.TubeGeometry;
-      haloMat: THREE.MeshBasicMaterial;
-      totalIndices: number;
+      line: THREE.Line;
+      lineGeo: THREE.BufferGeometry;
+      lineMat: THREE.LineBasicMaterial;
+      totalVertices: number;
       orb: THREE.Sprite;
       orbMat: THREE.SpriteMaterial;
       pinCore: THREE.Mesh;
       pinCoreMat: THREE.MeshBasicMaterial;
-      ripple: THREE.Mesh;
-      rippleMat: THREE.MeshBasicMaterial;
+      ripples: RippleRingItem[];
       targetXZ: [number, number];
       phaseOffset: number;
       stepStart: number;
@@ -857,9 +860,8 @@ export function ThreeExtrudedMap(props: ThreeExtrudedMapProps) {
     }
 
     const arcEntries: ArcEntry[] = [];
-    const pinGeo = track(new THREE.SphereGeometry(0.24, 14, 14));
-    const tubularSegments = 64;
-    const radialSegments = 8;
+    const pinGeo = track(new THREE.SphereGeometry(0.2, 12, 12));
+    const lineSegmentsCount = 96;
 
     ALL_MARKETS.forEach((market, idx) => {
       const geom = COUNTRY_GEOMETRY_MAP[market.iso_numeric];
@@ -868,44 +870,30 @@ export function ThreeExtrudedMap(props: ThreeExtrudedMapProps) {
       const timing = MARKET_TIMING[market.iso_alpha2] || { start: 0.835, end: 0.915 };
       const curve = build3DArcCurve(VIETNAM_HUB_XZ, geom.centroidXZ, market.iso_alpha2);
 
-      // Build slender 3D tubes (core white + soft red halo)
-      const baseRadius = 0.14;
-      const coreGeo = track(new THREE.TubeGeometry(curve, tubularSegments, baseRadius, radialSegments, false));
-      const haloGeo = track(
-        new THREE.TubeGeometry(curve, tubularSegments, baseRadius * 2.55, radialSegments, false),
-      );
-      const totalIndices = coreGeo.index ? coreGeo.index.count : 0;
+      // Clean slender hairline curve (zero bulky halo tubes!)
+      const curvePts = curve.getPoints(lineSegmentsCount);
+      const lineGeo = track(new THREE.BufferGeometry().setFromPoints(curvePts));
+      const totalVertices = curvePts.length;
 
-      const coreMat = track(
-        new THREE.MeshBasicMaterial({
-          color: isPreLaunch ? 0xffeef2 : 0xffffff,
+      const lineMat = track(
+        new THREE.LineBasicMaterial({
+          color: isPreLaunch ? 0xe08952 : 0xf36f21,
           transparent: true,
-          opacity: 0.92,
-          depthWrite: false,
-        }),
-      );
-      const haloMat = track(
-        new THREE.MeshBasicMaterial({
-          color: 0xee0033,
-          transparent: true,
-          opacity: 0.48,
+          opacity: 0.9,
           depthWrite: false,
         }),
       );
 
-      const coreMesh = new THREE.Mesh(coreGeo, coreMat);
-      coreMesh.renderOrder = 3;
-      const haloMesh = new THREE.Mesh(haloGeo, haloMat);
-      haloMesh.renderOrder = 2;
+      const line = new THREE.Line(lineGeo, lineMat);
+      line.renderOrder = 3;
+      lineGeo.setDrawRange(0, 0);
+      scene.add(line);
 
-      coreGeo.setDrawRange(0, 0);
-      haloGeo.setDrawRange(0, 0);
-      scene.add(haloMesh);
-      scene.add(coreMesh);
-
+      // Crisp small leading dot only while arc is traveling
       const orbMat = track(
         new THREE.SpriteMaterial({
           map: glowTex,
+          color: isPreLaunch ? 0xfad6be : 0xf36f21,
           transparent: true,
           opacity: 0,
           depthWrite: false,
@@ -927,36 +915,37 @@ export function ThreeExtrudedMap(props: ThreeExtrudedMapProps) {
       pinCore.renderOrder = 4;
       scene.add(pinCore);
 
-      const rippleMat = track(
-        new THREE.MeshBasicMaterial({
-          color: 0xffffff,
-          transparent: true,
-          opacity: 0,
-          depthWrite: false,
-          side: THREE.DoubleSide,
-        }),
-      );
-      const ripple = new THREE.Mesh(rippleRingGeo, rippleMat);
-      ripple.position.set(geom.centroidXZ[0], MARKET_TOP_Y + 0.11, geom.centroidXZ[1]);
-      ripple.renderOrder = 3;
-      scene.add(ripple);
+      // 3 staggered concentric telecom wave rings radiating outward from country centroid
+      const ripples: RippleRingItem[] = [];
+      for (let rIdx = 0; rIdx < 3; rIdx++) {
+        const rippleMat = track(
+          new THREE.MeshBasicMaterial({
+            color: rIdx === 0 ? 0xffffff : 0xf36f21,
+            transparent: true,
+            opacity: 0,
+            depthWrite: false,
+            side: THREE.DoubleSide,
+          }),
+        );
+        const rippleMesh = new THREE.Mesh(rippleRingGeo, rippleMat);
+        rippleMesh.position.set(geom.centroidXZ[0], MARKET_TOP_Y + 0.12, geom.centroidXZ[1]);
+        rippleMesh.renderOrder = 4;
+        scene.add(rippleMesh);
+        ripples.push({ mesh: rippleMesh, mat: rippleMat, phase: rIdx / 3 });
+      }
 
       arcEntries.push({
         market,
         curve,
-        coreMesh,
-        coreGeo,
-        coreMat,
-        haloMesh,
-        haloGeo,
-        haloMat,
-        totalIndices,
+        line,
+        lineGeo,
+        lineMat,
+        totalVertices,
         orb,
         orbMat,
         pinCore,
         pinCoreMat,
-        ripple,
-        rippleMat,
+        ripples,
         targetXZ: geom.centroidXZ,
         phaseOffset: idx * 0.17,
         stepStart: timing.start,
@@ -1017,7 +1006,7 @@ export function ThreeExtrudedMap(props: ThreeExtrudedMapProps) {
           VIETNAM_ARCHIPELAGOS[0].centerXZ,
           VIETNAM_ARCHIPELAGOS[1].centerXZ,
         ];
-        return fitPts(pts, 0.25, 3.2, 0.25, 1.8, 0.28, 2.2, isMobile ? 7.8 : 7.6);
+        return fitPts(pts, 0.24, 3.0, 0.22, 1.8, 0.22, 1.8, isMobile ? 7.6 : 7.4);
       }
 
       if (step.phase === 'finale') {
@@ -1032,19 +1021,10 @@ export function ThreeExtrudedMap(props: ThreeExtrudedMapProps) {
           const a = arcApparentMap[m.iso_alpha2];
           if (a) pts.push(...a);
         }
-        return fitPts(
-          pts,
-          0.045,
-          3.4,
-          0.11,
-          2.6,
-          isMobile ? 0.14 : 0.22,
-          isMobile ? 3.2 : 5.6,
-          12,
-        );
+        return fitPts(pts, 0.045, 3.2, 0.1, 2.2, 0.11, 2.4, 12);
       }
 
-      // Market or pre-launch chapter: ALWAYS frame BOTH Vietnam AND target AND entire 3D arc!
+      // Market or pre-launch chapter: frame BOTH Vietnam AND target AND entire arc tightly
       const iso = step.market?.iso_alpha2;
       const pts: Array<[number, number]> = [...vnBoundsPts];
       if (iso) {
@@ -1054,21 +1034,11 @@ export function ThreeExtrudedMap(props: ThreeExtrudedMapProps) {
         if (geom) pts.push(geom.centroidXZ);
         const aPts = arcApparentMap[iso];
         if (aPts) pts.push(...aPts);
-        // Keep nearby sovereignty islands visible for Southeast Asia neighbor steps
         if (iso === 'KH' || iso === 'LA' || iso === 'MM' || iso === 'TL') {
           pts.push(VIETNAM_ARCHIPELAGOS[0].centerXZ, VIETNAM_ARCHIPELAGOS[1].centerXZ);
         }
       }
-      return fitPts(
-        pts,
-        0.09,
-        3.6,
-        0.14,
-        2.4,
-        isMobile ? 0.16 : 0.24,
-        isMobile ? 3.2 : 5.0,
-        isMobile ? 7.6 : 7.4,
-      );
+      return fitPts(pts, 0.085, 3.4, 0.12, 2.2, 0.12, 2.4, isMobile ? 7.4 : 7.2);
     }
 
     // --- Camera state with smooth exponential damping ---
@@ -1322,16 +1292,16 @@ export function ThreeExtrudedMap(props: ThreeExtrudedMapProps) {
           entry.group.scale.set(1, entry.currentScaleY, 1);
         }
 
-        // Subtle highlight shift on focus/current
+        // Viettel brand orange highlight shift on focus/current
         if (isPreLaunch) {
-          _tmpColor.setHex(isFocused || isCurrent ? 0xf8dce3 : 0xf2ccd5);
+          _tmpColor.setHex(isFocused || isCurrent ? 0xfde4d2 : 0xfad6be);
         } else {
-          _tmpColor.setHex(isFocused || isCurrent ? 0xff1144 : 0xee0033);
+          _tmpColor.setHex(isFocused || isCurrent ? 0xff863a : 0xf36f21);
         }
         entry.topMat.color.lerp(_tmpColor, 0.22);
       }
 
-      // Update 3D curved luminous arcs, traveling orbs & arrival ripples
+      // Update slender hairline 3D arcs, leading signal dot & expanding 3-ring telecom waves
       for (const arc of arcEntries) {
         const drawSpan = Math.max(0.001, (arc.stepEnd - arc.stepStart) * 0.65);
         const drawT = clamp01((p.progress - arc.stepStart) / drawSpan);
@@ -1341,57 +1311,68 @@ export function ThreeExtrudedMap(props: ThreeExtrudedMapProps) {
         const isDimmed = p.focusIso !== null && !isFocused;
 
         if (!isVisible) {
-          arc.coreMesh.visible = false;
-          arc.haloMesh.visible = false;
+          arc.line.visible = false;
           arc.orbMat.opacity = 0;
           arc.pinCoreMat.opacity = 0;
-          arc.rippleMat.opacity = 0;
+          for (const rp of arc.ripples) rp.mat.opacity = 0;
           continue;
         }
 
         const easedT = easeInOutCubic(drawT);
-        const segCount = Math.max(1, Math.round(easedT * tubularSegments));
-        const idxPerSeg = Math.floor(arc.totalIndices / tubularSegments);
-        const drawCount = Math.min(arc.totalIndices, segCount * idxPerSeg);
-
-        arc.coreMesh.visible = true;
-        arc.haloMesh.visible = true;
-        arc.coreGeo.setDrawRange(0, drawCount);
-        arc.haloGeo.setDrawRange(0, drawCount);
+        const drawCount = Math.max(2, Math.round(easedT * arc.totalVertices));
+        arc.line.visible = true;
+        arc.lineGeo.setDrawRange(0, drawCount);
 
         const baseOpacity = isDimmed
-          ? 0.14
+          ? 0.12
           : isFocused || isCurrent
             ? 0.96
             : p.isFinale
-              ? 0.68
-              : 0.42;
+              ? 0.56
+              : 0.36;
 
-        arc.coreMat.opacity = baseOpacity;
-        arc.haloMat.opacity = baseOpacity * (isFocused || isCurrent ? 0.56 : 0.34);
+        arc.lineMat.opacity = baseOpacity;
+        arc.lineMat.color.setHex(
+          isFocused || isCurrent
+            ? 0xff7b29
+            : arc.market.current_status_code === 'LICENSED_PRE_LAUNCH'
+              ? 0xe08952
+              : 0xf36f21,
+        );
 
-        // Traveling signal orb along the 3D Bezier curve
-        const orbT = drawT < 1 ? easedT : p.reducedMotion ? 0.5 : (elapsedPhase * 0.65 + arc.phaseOffset) % 1;
-        arc.curve.getPointAt(orbT, _tmpVec);
-        arc.orb.position.copy(_tmpVec);
-        const orbSize = visualScale * (isFocused || isCurrent ? 2.45 : 1.35);
-        arc.orb.scale.set(orbSize, orbSize, 1);
-        arc.orbMat.opacity = isDimmed ? 0.12 : isFocused || isCurrent ? 0.95 : 0.52;
+        // Subtle traveling leading dot while line is drawing (fades out once arrived so map stays crisp)
+        if (drawT < 0.98) {
+          arc.curve.getPointAt(easedT, _tmpVec);
+          arc.orb.position.copy(_tmpVec);
+          const orbSize = visualScale * (isFocused || isCurrent ? 1.55 : 0.95);
+          arc.orb.scale.set(orbSize, orbSize, 1);
+          arc.orbMat.opacity = isDimmed ? 0.1 : 0.92;
+        } else {
+          arc.orbMat.opacity = 0;
+        }
 
-        // Target pin dot + concentric ripple when arrived
+        // Destination center dot + 3 concentric expanding telecom wave rings
         const arrived = drawT >= 0.72 || p.isFinale;
-        arc.pinCore.scale.setScalar(visualScale * (isFocused || isCurrent ? 1.15 : 0.8));
+        arc.pinCore.scale.setScalar(visualScale * (isFocused || isCurrent ? 1.05 : 0.72));
         arc.pinCoreMat.opacity = arrived ? (isDimmed ? 0.25 : 0.95) : 0;
 
-        if (arrived && (isCurrent || isFocused || p.isFinale)) {
-          const rt = p.reducedMotion ? 0.4 : (elapsedPhase * 0.75 + arc.phaseOffset) % 1;
-          const rs = visualScale * (0.4 + rt * (isCurrent || isFocused ? 2.2 : 1.25));
-          arc.ripple.scale.set(rs, 1, rs);
-          arc.rippleMat.opacity = isDimmed
-            ? 0.06
-            : (1 - rt) * (isCurrent || isFocused ? 0.68 : 0.28);
-        } else {
-          arc.rippleMat.opacity = 0;
+        for (let rIdx = 0; rIdx < arc.ripples.length; rIdx++) {
+          const rp = arc.ripples[rIdx];
+          if (arrived && (isCurrent || isFocused)) {
+            const rt = p.reducedMotion ? (0.28 + rIdx * 0.26) % 1 : (elapsedPhase * 0.85 + rp.phase) % 1;
+            const rs = visualScale * (0.35 + rt * 3.85);
+            rp.mesh.scale.set(rs, 1, rs);
+            rp.mat.opacity = p.reducedMotion ? (1 - rt) * 0.55 : Math.pow(1 - rt, 1.35) * 0.86;
+          } else if (arrived && p.isFinale && rIdx < 2) {
+            const rt = p.reducedMotion
+              ? 0.35 + rIdx * 0.3
+              : (elapsedPhase * 0.65 + arc.phaseOffset + rp.phase) % 1;
+            const rs = visualScale * (0.35 + rt * 1.9);
+            rp.mesh.scale.set(rs, 1, rs);
+            rp.mat.opacity = isDimmed ? 0.05 : Math.pow(1 - rt, 1.5) * 0.38;
+          } else {
+            rp.mat.opacity = 0;
+          }
         }
       }
 
@@ -1657,7 +1638,7 @@ export function ThreeExtrudedMap(props: ThreeExtrudedMapProps) {
               </div>
               <div
                 className={`text-[9.5px] sm:text-[10.5px] font-semibold ${
-                  isPreLaunch ? 'text-[#B00026]' : 'text-[#C20029]'
+                  isPreLaunch ? 'text-[#B85112]' : 'text-[#D95D14]'
                 }`}
               >
                 {m.brand_name

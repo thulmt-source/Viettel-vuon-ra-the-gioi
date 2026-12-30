@@ -115,14 +115,14 @@ export function ViettelSvgFallback({
             const activated = progress >= timing.start + (timing.end - timing.start) * 0.6 || isFinale;
             if (!activated) return null;
             const isPreLaunch = market.current_status_code === 'LICENSED_PRE_LAUNCH';
-            const fill = isPreLaunch ? '#F2CCD5' : '#EE0033';
+            const fill = isPreLaunch ? '#FAD6BE' : '#F36F21';
             return (
               <path
                 key={market.iso_alpha2}
                 d={geom.d}
                 fill={fill}
-                stroke={focusIso === market.iso_alpha2 ? '#FFFFFF' : '#656565'}
-                strokeWidth={focusIso === market.iso_alpha2 ? 1.2 : 0.4}
+                stroke={focusIso === market.iso_alpha2 ? '#FFFFFF' : isPreLaunch ? '#F36F21' : '#96400C'}
+                strokeWidth={focusIso === market.iso_alpha2 ? 1.2 : 0.45}
                 className="vgm-nonscaling cursor-pointer"
                 onClick={(e) => {
                   e.stopPropagation();
@@ -188,25 +188,24 @@ export function ViettelSvgFallback({
               const drawT = Math.max(0, Math.min(1, (progress - timing.start) / Math.max(0.001, (timing.end - timing.start) * 0.65)));
               if (drawT <= 0.01 && !isFinale) return null;
               const arc = buildSymbolicArcPath(VIETNAM_HUB_XY, geom.centroidXY, market.iso_alpha2);
+              const isCurrent = activeStep.market?.iso_alpha2 === market.iso_alpha2 && !isFinale;
               return (
                 <g key={`arc-${market.iso_alpha2}`}>
                   <path
                     d={arc.d}
                     fill="none"
-                    stroke="#EE0033"
-                    strokeWidth={3.2}
-                    strokeOpacity={0.42}
+                    stroke="#F36F21"
+                    strokeWidth={isCurrent ? 1.3 : 0.9}
+                    strokeOpacity={isCurrent ? 0.95 : 0.55}
                     strokeLinecap="round"
                     className="vgm-nonscaling"
                   />
-                  <path
-                    d={arc.d}
-                    fill="none"
-                    stroke="#FFFFFF"
-                    strokeWidth={1.3}
-                    strokeLinecap="round"
-                    className="vgm-nonscaling"
-                  />
+                  {isCurrent && (
+                    <>
+                      <circle cx={geom.centroidXY[0]} cy={geom.centroidXY[1]} r={8 * inv} fill="none" stroke="#F36F21" strokeWidth={0.9} strokeOpacity={0.75} className="vgm-nonscaling" />
+                      <circle cx={geom.centroidXY[0]} cy={geom.centroidXY[1]} r={15 * inv} fill="none" stroke="#F36F21" strokeWidth={0.7} strokeOpacity={0.4} className="vgm-nonscaling" />
+                    </>
+                  )}
                 </g>
               );
             })}

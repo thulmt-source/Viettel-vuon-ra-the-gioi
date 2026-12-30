@@ -133,7 +133,7 @@
 }
 
 #viettel-global-map input[type="range"].vgm-scrubber:focus-visible {
-  outline: 2px solid var(--vgm-red);
+  outline: 2px solid #F36F21;
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -149,7 +149,7 @@
   width: 13px;
   height: 13px;
   border-radius: 9999px;
-  background: var(--vgm-red);
+  background: #F36F21;
   border: 2.5px solid #FFFFFF;
   box-shadow: 0 1px 5px rgba(20, 23, 26, 0.28);
   margin-top: -5.5px;
@@ -169,7 +169,7 @@
   width: 13px;
   height: 13px;
   border-radius: 9999px;
-  background: var(--vgm-red);
+  background: #F36F21;
   border: 2.5px solid #FFFFFF;
   box-shadow: 0 1px 5px rgba(20, 23, 26, 0.28);
 }

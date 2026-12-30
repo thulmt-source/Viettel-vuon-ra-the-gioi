@@ -36,7 +36,6 @@ function getActiveStep(progress: number): { step: StoryStep; index: number } {
 export function ViettelGlobalMap() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const leaveTimerRef = useRef<number | null>(null);
-  const playRafRef = useRef<number | null>(null);
   const progressRef = useRef(0);
   const lastResetProgressRef = useRef(0);
   const isProgrammaticScrollRef = useRef(false);
@@ -46,7 +45,6 @@ export function ViettelGlobalMap() {
     typeof window !== 'undefined' ? window.innerWidth < 768 : false,
   );
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
   const [webglFailed, setWebglFailed] = useState(false);
   const [hoveredMarket, setHoveredMarket] = useState<MarketRecord | null>(null);
   const [pinnedMarket, setPinnedMarket] = useState<MarketRecord | null>(null);
@@ -76,7 +74,7 @@ export function ViettelGlobalMap() {
     };
   }, []);
 
-  // Bidirectional scroll-driven progress (zero auto-play)
+  // Bidirectional scroll-driven progress
   useEffect(() => {
     let rafId = 0;
     const updateFromScroll = () => {
@@ -101,7 +99,6 @@ export function ViettelGlobalMap() {
     };
 
     const onScroll = () => {
-      if (isPlaying) setIsPlaying(false);
       if (!rafId) rafId = window.requestAnimationFrame(updateFromScroll);
     };
 
@@ -113,7 +110,7 @@ export function ViettelGlobalMap() {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
     };
-  }, [isPlaying]);
+  }, []);
 
   const scrollToProgress = useCallback((target: number, smooth = false) => {
     const p = clamp01(target);
@@ -136,38 +133,7 @@ export function ViettelGlobalMap() {
     );
   }, []);
 
-  // Optional Play/Pause (only starts when user clicks Play)
-  useEffect(() => {
-    if (!isPlaying) {
-      if (playRafRef.current !== null) cancelAnimationFrame(playRafRef.current);
-      return;
-    }
-    let last = performance.now();
-    let current = progressRef.current >= 0.995 ? 0 : progressRef.current;
-    if (progressRef.current >= 0.995) scrollToProgress(0, false);
-
-    const durationMs = 26000;
-    const step = (now: number) => {
-      const dt = Math.min(80, now - last);
-      last = now;
-      current = Math.min(1, current + dt / durationMs);
-      scrollToProgress(current, false);
-      if (current >= 1) {
-        setIsPlaying(false);
-        return;
-      }
-      playRafRef.current = window.requestAnimationFrame(step);
-    };
-    playRafRef.current = window.requestAnimationFrame(step);
-    return () => {
-      if (playRafRef.current !== null) cancelAnimationFrame(playRafRef.current);
-    };
-  }, [isPlaying, scrollToProgress]);
-
-  const handleTogglePlay = useCallback(() => setIsPlaying((prev) => !prev), []);
-
   const handleReplay = useCallback(() => {
-    setIsPlaying(false);
     setPinnedMarket(null);
     setHoveredMarket(null);
     scrollToProgress(0, true);
@@ -175,7 +141,6 @@ export function ViettelGlobalMap() {
 
   const handleScrub = useCallback(
     (nextProgress: number) => {
-      setIsPlaying(false);
       scrollToProgress(nextProgress, false);
     },
     [scrollToProgress],
@@ -257,7 +222,7 @@ export function ViettelGlobalMap() {
         className="sticky top-0 w-full h-[100dvh] overflow-hidden flex flex-col justify-between bg-[#B5B5B5]"
       >
         {/* Minimal clean single-line editorial header */}
-        <header className="relative z-30 w-full px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4 shrink-0 bg-[#B5B5B5]/90 border-b border-black/8">
+        <header className="relative z-30 w-full px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-4 shrink-0 bg-[#B5B5B5] border-b border-black/8">
           <div className="flex items-center gap-2 text-[11.5px] sm:text-[12px] text-[#242424] whitespace-nowrap min-w-0">
             <span className="vgm-serif font-bold text-[#1A1A1A] tracking-tight text-[13.5px] sm:text-[14.5px]">
               Báo Nhân Dân
@@ -278,13 +243,13 @@ export function ViettelGlobalMap() {
               e.stopPropagation();
               scrollToProgress(0.96, true);
             }}
-            className="text-[11.5px] sm:text-[12px] font-semibold text-[#242424] hover:text-[#EE0033] transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b border-[#242424]/50 hover:border-[#EE0033] pb-0.5 focus-visible:outline-2 focus-visible:outline-[#EE0033]"
+            className="text-[11.5px] sm:text-[12px] font-semibold text-[#242424] hover:text-[#F36F21] transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b border-[#242424]/50 hover:border-[#F36F21] pb-0.5 focus-visible:outline-2 focus-visible:outline-[#F36F21]"
           >
             {isFinale ? 'Khu vực phủ sóng' : 'Xem vùng phủ sóng'}
           </button>
         </header>
 
-        {/* Main map viewport (occupies maximum screen area!) */}
+        {/* Main map viewport (ZERO floating narrative cards covering destinations!) */}
         <div className="relative flex-1 min-h-0 w-full flex flex-col bg-[#B5B5B5]">
           {/* Mobile compact narrative card stacked cleanly ABOVE the 3D map */}
           {isMobile && (
@@ -294,7 +259,11 @@ export function ViettelGlobalMap() {
                 className="vgm-reveal bg-[#F5F5F5] border border-black/10 shadow-[0_4px_14px_rgba(0,0,0,0.08)] rounded-md px-3 py-2"
               >
                 <div className="flex items-baseline gap-2">
-                  <span className="vgm-serif vgm-tabular text-[26px] leading-none font-bold text-[#EE0033]">
+                  <span
+                    className={`vgm-serif vgm-tabular text-[26px] leading-none font-bold ${
+                      activeStep.phase === 'intro' ? 'text-[#EE0033]' : 'text-[#D95D14]'
+                    }`}
+                  >
                     {activeStep.yearLabel}
                   </span>
                   {activeStep.phase === 'market' && activeStep.market && (
@@ -303,7 +272,7 @@ export function ViettelGlobalMap() {
                     </span>
                   )}
                   {activeStep.phase === 'prelaunch' && (
-                    <span className="text-[10.5px] text-[#B00026]">
+                    <span className="text-[10.5px] text-[#B85112]">
                       Đã cấp phép · Chưa khai trương
                     </span>
                   )}
@@ -324,7 +293,7 @@ export function ViettelGlobalMap() {
                       e.stopPropagation();
                       handleClickMarket(activeStep.market!);
                     }}
-                    className="mt-1 text-[11px] font-semibold text-[#EE0033] border-b border-[#EE0033]/60 pb-0.5 cursor-pointer"
+                    className="mt-1 text-[11px] font-semibold text-[#D95D14] border-b border-[#D95D14]/60 pb-0.5 cursor-pointer"
                   >
                     Xem số liệu
                   </button>
@@ -333,199 +302,224 @@ export function ViettelGlobalMap() {
             </div>
           )}
 
-          {/* Full-bleed WebGL Minimal 3D Extruded Map (with automatic SVG fallback) */}
-          <div className="relative flex-1 min-h-0 w-full overflow-hidden">
-            {webglFailed ? (
-              <ViettelSvgFallback
-                progress={progress}
-                activeStep={activeStep}
-                isFinale={isFinale}
-                isMobile={isMobile}
-                userZoom={userZoom}
-                focusIso={focusIso}
-                onSelectMarket={(m) => handleClickMarket(m)}
-              />
-            ) : (
-              <ThreeExtrudedMap
-                progress={progress}
-                activeStep={activeStep}
-                isFinale={isFinale}
-                isMobile={isMobile}
-                reducedMotion={reducedMotion}
-                userZoom={userZoom}
-                userPan={userPan}
-                focusIso={focusIso}
-                onUserPanChange={setUserPan}
-                onUserZoomChange={setUserZoom}
-                onHoverMarket={handleHoverMarket}
-                onClickMarket={handleClickMarket}
-                onPopoverAnchorUpdate={setPopoverAnchor}
-                onWebGLUnavailable={handleWebGLUnavailable}
-              />
-            )}
+          {/* Map row: flex sibling right drawer on desktop so even clicking a country NEVER covers the map */}
+          <div className="relative flex-1 min-h-0 w-full flex flex-row overflow-hidden">
+            <div className="relative flex-1 min-w-0 min-h-0 overflow-hidden">
+              {webglFailed ? (
+                <ViettelSvgFallback
+                  progress={progress}
+                  activeStep={activeStep}
+                  isFinale={isFinale}
+                  isMobile={isMobile}
+                  userZoom={userZoom}
+                  focusIso={focusIso}
+                  onSelectMarket={(m) => handleClickMarket(m)}
+                />
+              ) : (
+                <ThreeExtrudedMap
+                  progress={progress}
+                  activeStep={activeStep}
+                  isFinale={isFinale}
+                  isMobile={isMobile}
+                  reducedMotion={reducedMotion}
+                  userZoom={userZoom}
+                  userPan={userPan}
+                  focusIso={focusIso}
+                  onUserPanChange={setUserPan}
+                  onUserZoomChange={setUserZoom}
+                  onHoverMarket={handleHoverMarket}
+                  onClickMarket={handleClickMarket}
+                  onPopoverAnchorUpdate={setPopoverAnchor}
+                  onWebGLUnavailable={handleWebGLUnavailable}
+                />
+              )}
 
-            {/* Discreet Zoom/Pan controls (top-right corner, solid surface over WebGL) */}
-            <div
-              className="absolute top-3 right-3 z-20 flex flex-col gap-1"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <button
-                type="button"
-                onClick={handleZoomIn}
-                aria-label="Phóng to bản đồ"
-                title="Phóng to (hoặc Ctrl + cuộn chuột)"
-                className="w-8 h-8 rounded bg-[#F5F5F5]/95 border border-black/15 text-[#242424] hover:text-[#EE0033] hover:border-[#EE0033] flex items-center justify-center shadow-sm transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#EE0033]"
+              {/* Discreet Zoom/Pan controls (top-right corner) */}
+              <div
+                className="absolute top-3 right-3 z-20 flex flex-col gap-1"
+                onClick={(e) => e.stopPropagation()}
               >
-                <Plus className="w-3.5 h-3.5" />
-              </button>
-              <button
-                type="button"
-                onClick={handleZoomOut}
-                aria-label="Thu nhỏ bản đồ"
-                title="Thu nhỏ"
-                className="w-8 h-8 rounded bg-[#F5F5F5]/95 border border-black/15 text-[#242424] hover:text-[#EE0033] hover:border-[#EE0033] flex items-center justify-center shadow-sm transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#EE0033]"
-              >
-                <Minus className="w-3.5 h-3.5" />
-              </button>
-              {hasManualView && (
                 <button
                   type="button"
-                  onClick={handleResetView}
-                  aria-label="Khôi phục khung nhìn mặc định"
-                  title="Khôi phục khung nhìn"
-                  className="w-8 h-8 rounded bg-[#F5F5F5]/95 border border-[#EE0033]/55 text-[#EE0033] hover:bg-[#FEF2F4] flex items-center justify-center shadow-sm transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#EE0033]"
+                  onClick={handleZoomIn}
+                  aria-label="Phóng to bản đồ"
+                  title="Phóng to (hoặc Ctrl + cuộn chuột)"
+                  className="w-8 h-8 rounded bg-[#F5F5F5]/95 border border-black/15 text-[#242424] hover:text-[#F36F21] hover:border-[#F36F21] flex items-center justify-center shadow-sm transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F36F21]"
                 >
-                  <Maximize2 className="w-3.5 h-3.5" />
+                  <Plus className="w-3.5 h-3.5" />
                 </button>
-              )}
+                <button
+                  type="button"
+                  onClick={handleZoomOut}
+                  aria-label="Thu nhỏ bản đồ"
+                  title="Thu nhỏ"
+                  className="w-8 h-8 rounded bg-[#F5F5F5]/95 border border-black/15 text-[#242424] hover:text-[#F36F21] hover:border-[#F36F21] flex items-center justify-center shadow-sm transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F36F21]"
+                >
+                  <Minus className="w-3.5 h-3.5" />
+                </button>
+                {hasManualView && (
+                  <button
+                    type="button"
+                    onClick={handleResetView}
+                    aria-label="Khôi phục khung nhìn mặc định"
+                    title="Khôi phục khung nhìn"
+                    className="w-8 h-8 rounded bg-[#F5F5F5]/95 border border-[#F36F21]/55 text-[#D95D14] hover:bg-[#FEF3EB] flex items-center justify-center shadow-sm transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F36F21]"
+                  >
+                    <Maximize2 className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
             </div>
 
-            {/* Compact Desktop Narrative Card (unobtrusive footprint so arcs & map dominate) */}
-            {!isMobile && (
-              <div className="absolute bottom-3.5 left-3.5 right-3.5 z-20 pointer-events-none flex items-end justify-between gap-4">
-                <div
-                  key={`desk-${activeStep.id}`}
-                  className="vgm-reveal pointer-events-auto bg-[#F5F5F5]/95 border border-black/10 shadow-[0_6px_20px_rgba(0,0,0,0.1)] rounded-md px-3.5 py-2.5 max-w-[272px]"
-                >
-                  <div className="flex items-baseline gap-2">
-                    <span className="vgm-serif vgm-tabular text-[30px] leading-none font-bold text-[#EE0033]">
+            {/* Desktop docked right detail panel — sits BESIDE the map, never over destinations */}
+            {!isMobile && pinnedMarket && (
+              <CountryPopover
+                market={pinnedMarket}
+                isMobile={false}
+                onClose={() => {
+                  clearLeaveTimer();
+                  setPinnedMarket(null);
+                  setHoveredMarket(null);
+                }}
+              />
+            )}
+          </div>
+
+          {/* Desktop docked horizontal narrative strip — cleanly BELOW the 3D map, ZERO overlap ever */}
+          {!isMobile && (
+            <div
+              className="relative z-20 shrink-0 w-full bg-[#F7F7F7] border-t border-black/10 px-5 lg:px-8 py-2.5"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div
+                key={`desk-strip-${activeStep.id}`}
+                className="vgm-reveal max-w-[1440px] mx-auto flex items-center justify-between gap-6"
+              >
+                {/* Left: Year + Chapter identity + concise description */}
+                <div className="flex items-center gap-4 min-w-0 flex-1">
+                  <div className="shrink-0 flex flex-col items-start min-w-[78px]">
+                    <span
+                      className={`vgm-serif vgm-tabular text-[30px] leading-none font-bold ${
+                        activeStep.phase === 'intro' ? 'text-[#EE0033]' : 'text-[#D95D14]'
+                      }`}
+                    >
                       {activeStep.yearLabel}
                     </span>
                     {activeStep.phase === 'market' && activeStep.market && (
-                      <span className="text-[10.5px] text-[#4E4E4E] vgm-tabular">
+                      <span className="text-[10px] text-[#5C5C5C] vgm-tabular mt-0.5 whitespace-nowrap">
                         Thị trường {activeStep.market.launch_order}/{LAUNCHED_MARKETS.length}
                       </span>
                     )}
                     {activeStep.phase === 'prelaunch' && (
-                      <span className="text-[10.5px] text-[#B00026]">
-                        Đã cấp phép · Chưa khai trương
+                      <span className="text-[10px] text-[#B85112] mt-0.5 whitespace-nowrap">
+                        Chưa khai trương
                       </span>
                     )}
                   </div>
 
-                  <h1
-                    className="vgm-serif text-[18px] leading-[1.18] font-semibold text-[#242424] mt-0.5"
-                    style={{ textWrap: 'balance' }}
-                  >
-                    {activeStep.title}
-                  </h1>
+                  <div className="w-[1px] h-10 bg-black/12 shrink-0" aria-hidden="true" />
 
-                  <div className="text-[11px] font-medium text-[#343434] mt-0.5">
-                    {activeStep.subtitle}
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                      <h1 className="vgm-serif text-[18px] leading-tight font-semibold text-[#242424]">
+                        {activeStep.title}
+                      </h1>
+                      <span className="text-[11.5px] font-medium text-[#525252]">
+                        {activeStep.subtitle}
+                      </span>
+                    </div>
+                    <p className="text-[11.5px] leading-[1.4] text-[#454545] mt-0.5 line-clamp-2 max-w-[680px]">
+                      {activeStep.description}
+                    </p>
                   </div>
+                </div>
 
-                  <p className="text-[11px] leading-[1.42] text-[#4A4A4A] mt-1 line-clamp-3">
-                    {activeStep.description}
-                  </p>
-
-                  {activeStep.market && (
+                {/* Right: Action + Legend OR Finale KPIs */}
+                <div className="shrink-0 flex items-center gap-5">
+                  {isFinale ? (
+                    <div className="flex items-baseline gap-5 vgm-tabular text-right">
+                      <div>
+                        <div className="vgm-serif text-[20px] font-bold text-[#D95D14] leading-none">
+                          {PORTFOLIO_SUMMARY.number_one_market_share_count}/{LAUNCHED_MARKETS.length}
+                        </div>
+                        <div className="text-[10px] text-[#555555] mt-0.5">Thị trường số 1</div>
+                      </div>
+                      <div>
+                        <div className="vgm-serif text-[20px] font-bold text-[#242424] leading-none">
+                          {String(
+                            PORTFOLIO_SUMMARY.financial_highlights.overseas_revenue_2025_usd_billion,
+                          ).replace('.', ',')}{' '}
+                          tỷ
+                        </div>
+                        <div className="text-[10px] text-[#555555] mt-0.5">USD doanh thu (2025)</div>
+                      </div>
+                      <div>
+                        <div className="vgm-serif text-[20px] font-bold text-[#242424] leading-none">
+                          {PORTFOLIO_SUMMARY.financial_highlights.capital_recovery_rate_2026_percent}%
+                        </div>
+                        <div className="text-[10px] text-[#555555] mt-0.5">Thu hồi vốn (2026)</div>
+                      </div>
+                    </div>
+                  ) : activeStep.market ? (
                     <button
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
                         handleClickMarket(activeStep.market!);
                       }}
-                      className="mt-1.5 text-[11px] font-semibold text-[#EE0033] hover:text-[#B00026] transition-colors border-b border-[#EE0033]/55 hover:border-[#EE0033] pb-0.5 cursor-pointer"
+                      className="text-[11.5px] font-semibold text-[#D95D14] hover:text-[#B0470B] transition-colors border-b border-[#D95D14]/60 hover:border-[#B0470B] pb-0.5 cursor-pointer whitespace-nowrap"
                     >
                       {pinnedMarket?.iso_alpha2 === activeStep.market.iso_alpha2
                         ? 'Đang mở chi tiết'
                         : 'Xem số liệu'}
                     </button>
-                  )}
-
-                  {activeStep.phase === 'intro' && (
-                    <div className="mt-1.5 flex items-center gap-2 text-[10.5px] text-[#4A4A4A]">
+                  ) : (
+                    <div className="flex items-center gap-2 text-[11px] text-[#4A4A4A] whitespace-nowrap">
                       <span
-                        className="inline-block w-[2px] h-3 bg-[#EE0033] vgm-scroll-cue"
+                        className="inline-block w-[2px] h-3.5 bg-[#EE0033] vgm-scroll-cue"
                         aria-hidden="true"
                       />
-                      <span>Cuộn xuống để bắt đầu hành trình</span>
+                      <span>Cuộn xuống để bắt đầu</span>
                     </div>
                   )}
 
-                  {(isFinale || activeStep.phase === 'prelaunch') && (
-                    <div className="mt-2 pt-1.5 border-t border-black/10 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[9.5px] text-[#4A4A4A]">
-                      <span className="inline-flex items-center gap-1">
-                        <span className="w-2 h-2 rounded-[2px] bg-[#EE0033]" aria-hidden="true" />
-                        Đang hoạt động ({LAUNCHED_MARKETS.length})
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <span
-                          className="w-2 h-2 rounded-[2px] bg-[#F2CCD5] border border-[#EE0033]"
-                          aria-hidden="true"
-                        />
-                        Chưa khai trương ({PRE_LAUNCH_MARKETS.length})
-                      </span>
-                    </div>
-                  )}
-                </div>
-
-                {/* Compact finale KPI panel — sourced strictly from PORTFOLIO_SUMMARY */}
-                {isFinale && (
-                  <div className="flex flex-col items-end text-right pointer-events-none vgm-reveal bg-[#F5F5F5] border border-black/10 rounded-md px-4 py-2.5 shadow-[0_8px_24px_rgba(0,0,0,0.12)]">
-                    <div className="text-[10.5px] text-[#4E4E4E]">Số liệu tổng hợp</div>
-                    <div className="mt-1 flex items-baseline gap-5 vgm-tabular">
-                      <div>
-                        <div className="vgm-serif text-[21px] font-bold text-[#242424] leading-none">
-                          {PORTFOLIO_SUMMARY.number_one_market_share_count}/{LAUNCHED_MARKETS.length}
-                        </div>
-                        <div className="text-[10px] text-[#4E4E4E] mt-0.5">Thị trường số 1</div>
-                      </div>
-                      <div>
-                        <div className="vgm-serif text-[21px] font-bold text-[#242424] leading-none">
-                          {String(
-                            PORTFOLIO_SUMMARY.financial_highlights.overseas_revenue_2025_usd_billion,
-                          ).replace('.', ',')}{' '}
-                          tỷ
-                        </div>
-                        <div className="text-[10px] text-[#4E4E4E] mt-0.5">USD doanh thu (2025)</div>
-                      </div>
-                      <div>
-                        <div className="vgm-serif text-[21px] font-bold text-[#242424] leading-none">
-                          {PORTFOLIO_SUMMARY.financial_highlights.capital_recovery_rate_2026_percent}%
-                        </div>
-                        <div className="text-[10px] text-[#4E4E4E] mt-0.5">Thu hồi vốn (2026)</div>
-                      </div>
-                    </div>
-                    <div className="mt-1.5 text-[10px] text-[#5C5C5C]">
-                      Rê chuột hoặc nhấn vào từng quốc gia để xem chi tiết
-                    </div>
+                  {/* Clean horizontal color legend */}
+                  <div className="hidden lg:flex items-center gap-3 pl-4 border-l border-black/10 text-[10px] text-[#4A4A4A] whitespace-nowrap">
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-[2px] bg-[#EE0033]" aria-hidden="true" />
+                      Việt Nam
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-[2px] bg-[#F36F21]" aria-hidden="true" />
+                      Đang hoạt động ({LAUNCHED_MARKETS.length})
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <span
+                        className="w-2.5 h-2.5 rounded-[2px] bg-[#FAD6BE] border border-[#F36F21]"
+                        aria-hidden="true"
+                      />
+                      Chưa khai trương ({PRE_LAUNCH_MARKETS.length})
+                    </span>
                   </div>
-                )}
+                </div>
               </div>
-            )}
-          </div>
+            </div>
+          )}
 
           {/* Mobile compact legend row under the map */}
           {isMobile && (
             <div className="py-1 px-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5 text-[10px] text-[#242424] bg-[#B5B5B5] shrink-0">
               <span className="inline-flex items-center gap-1">
                 <span className="w-2 h-2 rounded-[2px] bg-[#EE0033]" aria-hidden="true" />
+                Việt Nam
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <span className="w-2 h-2 rounded-[2px] bg-[#F36F21]" aria-hidden="true" />
                 Đang hoạt động ({LAUNCHED_MARKETS.length})
               </span>
               <span className="inline-flex items-center gap-1">
                 <span
-                  className="w-2 h-2 rounded-[2px] bg-[#F2CCD5] border border-[#EE0033]"
+                  className="w-2 h-2 rounded-[2px] bg-[#FAD6BE] border border-[#F36F21]"
                   aria-hidden="true"
                 />
                 Chưa khai trương ({PRE_LAUNCH_MARKETS.length})
@@ -538,7 +532,7 @@ export function ViettelGlobalMap() {
         <div className="relative z-20 px-4 sm:px-6 lg:px-8 py-1 text-[9.5px] sm:text-[10px] text-[#2E2E2E] leading-tight shrink-0 bg-[#E8E8E8] border-t border-black/8">
           <div className="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-0.5">
             <span>
-              Đường vòng cung mang tính biểu tượng về hành trình mở rộng thị trường, không đại diện tuyến cáp viễn thông thực tế.
+              Đường nối mang tính biểu tượng về hành trình mở rộng thị trường, không đại diện tuyến cáp viễn thông thực tế.
             </span>
             <span className="whitespace-nowrap">
               Dữ liệu: Natural Earth 50m (TopoJSON) · Mercator · Hoàng Sa và Trường Sa thuộc chủ quyền Việt Nam
@@ -546,16 +540,14 @@ export function ViettelGlobalMap() {
           </div>
         </div>
 
-        {/* Slim bottom timeline rail */}
+        {/* Slim bottom timeline rail (Play button removed) */}
         <div className="relative z-30 shrink-0" onClick={(e) => e.stopPropagation()}>
           <TimelineRail
             progress={progress}
             currentYear={activeStep.yearNum}
             launchedCount={activeStep.launchedCount}
             hasPreLaunch={activeStep.hasPreLaunch}
-            isPlaying={isPlaying}
             onScrub={handleScrub}
-            onTogglePlay={handleTogglePlay}
             onReplay={handleReplay}
           />
         </div>
@@ -569,11 +561,11 @@ export function ViettelGlobalMap() {
           />
         )}
 
-        {/* Slim edge-docked detail drawer opened strictly on explicit click/tap */}
-        {pinnedMarket && (
+        {/* Mobile bottom detail drawer */}
+        {isMobile && pinnedMarket && (
           <CountryPopover
             market={pinnedMarket}
-            isMobile={isMobile}
+            isMobile={true}
             onClose={() => {
               clearLeaveTimer();
               setPinnedMarket(null);

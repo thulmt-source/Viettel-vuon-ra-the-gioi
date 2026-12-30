@@ -43,7 +43,7 @@ export function CountryHoverTip({ market, anchorX, anchorY }: CountryHoverTipPro
         <span className="vgm-serif text-[13.5px] font-semibold leading-tight truncate">
           {market.country_vi}
         </span>
-        <span className="text-[10px] font-semibold text-[#FF5C7C] vgm-tabular shrink-0">
+        <span className="text-[10px] font-semibold text-[#FF944D] vgm-tabular shrink-0">
           {market.commercial_launch_date ? market.commercial_launch_date.slice(0, 4) : '2026'}
         </span>
       </div>
@@ -86,7 +86,7 @@ export function CountryPopover({ market, isMobile, onClose }: CountryPopoverProp
       className={
         isMobile
           ? 'fixed inset-x-2.5 bottom-[72px] z-50 max-h-[38dvh] rounded-md bg-[#F7F7F7] shadow-[0_10px_30px_rgba(0,0,0,0.2)] border border-black/12 flex flex-col vgm-reveal'
-          : 'fixed right-3 top-[52px] bottom-[96px] z-50 w-[280px] max-h-[520px] rounded-md bg-[#F7F7F7] shadow-[0_12px_36px_rgba(0,0,0,0.18)] border border-black/12 flex flex-col vgm-reveal'
+          : 'relative h-full w-[280px] shrink-0 bg-[#F7F7F7] border-l border-black/12 flex flex-col vgm-reveal z-30'
       }
     >
       {/* Compact header */}
@@ -99,7 +99,7 @@ export function CountryPopover({ market, isMobile, onClose }: CountryPopoverProp
             {market.market_rank === 1 && (
               <>
                 <span aria-hidden="true">·</span>
-                <span className="font-semibold text-[#EE0033]">Số 1</span>
+                <span className="font-semibold text-[#D95D14]">Số 1</span>
               </>
             )}
           </div>
@@ -129,7 +129,7 @@ export function CountryPopover({ market, isMobile, onClose }: CountryPopoverProp
       {/* Scrollable compact editorial content */}
       <div className="px-3.5 py-2.5 overflow-y-auto vgm-popover-scroll space-y-2.5 text-[11.5px] leading-[1.45] text-[#2C2C2C]">
         {isPreLaunch && (
-          <div className="flex items-start gap-1.5 px-2 py-1.5 rounded bg-[#FCEEF1] text-[#8E001E] text-[10.5px]">
+          <div className="flex items-start gap-1.5 px-2 py-1.5 rounded bg-[#FDEEE3] text-[#9A420E] text-[10.5px]">
             <Clock className="w-3.5 h-3.5 shrink-0 mt-0.5" />
             <span>{market.current_status_vi}</span>
           </div>
@@ -148,8 +148,8 @@ export function CountryPopover({ market, isMobile, onClose }: CountryPopoverProp
             <div
               className={
                 isPreLaunch
-                  ? 'font-medium text-[#B80027]'
-                  : 'font-semibold text-[#EE0033] vgm-tabular'
+                  ? 'font-medium text-[#B85112]'
+                  : 'font-semibold text-[#D95D14] vgm-tabular'
               }
             >
               {market.commercial_launch_date
