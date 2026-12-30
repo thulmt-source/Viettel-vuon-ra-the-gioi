@@ -834,7 +834,7 @@ export function ThreeExtrudedMap(props: ThreeExtrudedMapProps) {
     }
     scene.add(hubGroup);
 
-    // --- 7. Slender Hairline 3D Arc Lines + Leading Signal Dot + 3-Ring Telecom Waves ---
+    // --- 7. Slender Crisp 3D Arc Curves (no bulky halo) + Leading Signal Dot + 3-Ring Telecom Waves ---
     interface RippleRingItem {
       mesh: THREE.Mesh;
       mat: THREE.MeshBasicMaterial;
@@ -844,10 +844,10 @@ export function ThreeExtrudedMap(props: ThreeExtrudedMapProps) {
     interface ArcEntry {
       market: MarketRecord;
       curve: THREE.QuadraticBezierCurve3;
-      line: THREE.Line;
-      lineGeo: THREE.BufferGeometry;
-      lineMat: THREE.LineBasicMaterial;
-      totalVertices: number;
+      tubeMesh: THREE.Mesh;
+      tubeGeo: THREE.TubeGeometry;
+      tubeMat: THREE.MeshBasicMaterial;
+      totalIndices: number;
       orb: THREE.Sprite;
       orbMat: THREE.SpriteMaterial;
       pinCore: THREE.Mesh;
@@ -861,7 +861,8 @@ export function ThreeExtrudedMap(props: ThreeExtrudedMapProps) {
 
     const arcEntries: ArcEntry[] = [];
     const pinGeo = track(new THREE.SphereGeometry(0.2, 12, 12));
-    const lineSegmentsCount = 96;
+    const tubularSegments = 72;
+    const radialSegments = 6;
 
     ALL_MARKETS.forEach((market, idx) => {
       const geom = COUNTRY_GEOMETRY_MAP[market.iso_numeric];
@@ -870,24 +871,30 @@ export function ThreeExtrudedMap(props: ThreeExtrudedMapProps) {
       const timing = MARKET_TIMING[market.iso_alpha2] || { start: 0.835, end: 0.915 };
       const curve = build3DArcCurve(VIETNAM_HUB_XZ, geom.centroidXZ, market.iso_alpha2);
 
-      // Clean slender hairline curve (zero bulky halo tubes!)
-      const curvePts = curve.getPoints(lineSegmentsCount);
-      const lineGeo = track(new THREE.BufferGeometry().setFromPoints(curvePts));
-      const totalVertices = curvePts.length;
+      // Balanced crisp slender tube: clearly legible (unlike faint 1px WebGL line) yet refined with zero halo
+      const distXZ = Math.hypot(
+        geom.centroidXZ[0] - VIETNAM_HUB_XZ[0],
+        geom.centroidXZ[1] - VIETNAM_HUB_XZ[1],
+      );
+      const tubeRadius = THREE.MathUtils.clamp(0.068 + distXZ * 0.0007, 0.072, 0.138);
+      const tubeGeo = track(
+        new THREE.TubeGeometry(curve, tubularSegments, tubeRadius, radialSegments, false),
+      );
+      const totalIndices = tubeGeo.index ? tubeGeo.index.count : 0;
 
-      const lineMat = track(
-        new THREE.LineBasicMaterial({
+      const tubeMat = track(
+        new THREE.MeshBasicMaterial({
           color: isPreLaunch ? 0xe08952 : 0xf36f21,
           transparent: true,
-          opacity: 0.9,
+          opacity: 0.95,
           depthWrite: false,
         }),
       );
 
-      const line = new THREE.Line(lineGeo, lineMat);
-      line.renderOrder = 3;
-      lineGeo.setDrawRange(0, 0);
-      scene.add(line);
+      const tubeMesh = new THREE.Mesh(tubeGeo, tubeMat);
+      tubeMesh.renderOrder = 3;
+      tubeGeo.setDrawRange(0, 0);
+      scene.add(tubeMesh);
 
       // Crisp small leading dot only while arc is traveling
       const orbMat = track(
@@ -937,10 +944,10 @@ export function ThreeExtrudedMap(props: ThreeExtrudedMapProps) {
       arcEntries.push({
         market,
         curve,
-        line,
-        lineGeo,
-        lineMat,
-        totalVertices,
+        tubeMesh,
+        tubeGeo,
+        tubeMat,
+        totalIndices,
         orb,
         orbMat,
         pinCore,
@@ -1311,7 +1318,7 @@ export function ThreeExtrudedMap(props: ThreeExtrudedMapProps) {
         const isDimmed = p.focusIso !== null && !isFocused;
 
         if (!isVisible) {
-          arc.line.visible = false;
+          arc.tubeMesh.visible = false;
           arc.orbMat.opacity = 0;
           arc.pinCoreMat.opacity = 0;
           for (const rp of arc.ripples) rp.mat.opacity = 0;
@@ -1319,20 +1326,22 @@ export function ThreeExtrudedMap(props: ThreeExtrudedMapProps) {
         }
 
         const easedT = easeInOutCubic(drawT);
-        const drawCount = Math.max(2, Math.round(easedT * arc.totalVertices));
-        arc.line.visible = true;
-        arc.lineGeo.setDrawRange(0, drawCount);
+        const segCount = Math.max(1, Math.round(easedT * tubularSegments));
+        const idxPerSeg = Math.floor(arc.totalIndices / tubularSegments);
+        const drawCount = Math.min(arc.totalIndices, segCount * idxPerSeg);
+        arc.tubeMesh.visible = true;
+        arc.tubeGeo.setDrawRange(0, drawCount);
 
         const baseOpacity = isDimmed
-          ? 0.12
+          ? 0.14
           : isFocused || isCurrent
-            ? 0.96
+            ? 0.98
             : p.isFinale
-              ? 0.56
-              : 0.36;
+              ? 0.68
+              : 0.48;
 
-        arc.lineMat.opacity = baseOpacity;
-        arc.lineMat.color.setHex(
+        arc.tubeMat.opacity = baseOpacity;
+        arc.tubeMat.color.setHex(
           isFocused || isCurrent
             ? 0xff7b29
             : arc.market.current_status_code === 'LICENSED_PRE_LAUNCH'
@@ -1638,7 +1647,7 @@ export function ThreeExtrudedMap(props: ThreeExtrudedMapProps) {
               </div>
               <div
                 className={`text-[9.5px] sm:text-[10.5px] font-semibold ${
-                  isPreLaunch ? 'text-[#B85112]' : 'text-[#D95D14]'
+                  isPreLaunch ? 'text-[#A80024]' : 'text-[#C20029]'
                 }`}
               >
                 {m.brand_name

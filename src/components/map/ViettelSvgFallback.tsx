@@ -195,8 +195,8 @@ export function ViettelSvgFallback({
                     d={arc.d}
                     fill="none"
                     stroke="#F36F21"
-                    strokeWidth={isCurrent ? 1.3 : 0.9}
-                    strokeOpacity={isCurrent ? 0.95 : 0.55}
+                    strokeWidth={isCurrent ? 2.2 : 1.55}
+                    strokeOpacity={isCurrent ? 0.96 : 0.68}
                     strokeLinecap="round"
                     className="vgm-nonscaling"
                   />
