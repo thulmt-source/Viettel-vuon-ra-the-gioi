@@ -50,43 +50,52 @@ export function TimelineRail({
             {/* Milestone ticks */}
             {TIMELINE_TICKS.map((tick) => {
               const reached = clamped >= tick.progress - 0.015;
+              const showLabel = tick.showLabel !== false;
               const isMajorMobile =
-                tick.year === 2006 ||
-                tick.year === 2009 ||
-                tick.year === 2012 ||
-                tick.year === 2015 ||
-                tick.year === 2018 ||
-                tick.year === 2026;
+                showLabel &&
+                (tick.year === 2006 ||
+                  tick.year === 2009 ||
+                  tick.year === 2012 ||
+                  tick.year === 2014 ||
+                  tick.year === 2015 ||
+                  tick.year === 2018 ||
+                  tick.year === 2026);
               return (
                 <button
-                  key={tick.year}
+                  key={tick.id ?? tick.year}
                   type="button"
                   onClick={() => onScrub(tick.progress)}
                   title={`${tick.label}: ${tick.tooltip}`}
-                  aria-label={`Đi tới năm ${tick.label}`}
+                  aria-label={showLabel ? `Đi tới năm ${tick.label} - ${tick.tooltip}` : tick.tooltip}
                   style={{ left: `${tick.progress * 100}%` }}
-                  className={`absolute -translate-x-1/2 -top-[5px] flex flex-col items-center group cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F36F21] rounded ${
+                  className={`absolute -translate-x-1/2 ${
+                    showLabel ? '-top-[5px]' : '-top-[3.5px]'
+                  } flex-col items-center group cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F36F21] rounded ${
                     isMajorMobile ? 'flex' : 'hidden md:flex'
                   }`}
                 >
                   <span
-                    className={`w-[7px] h-[7px] rounded-full border transition-colors ${
+                    className={`${
+                      showLabel ? 'w-[7px] h-[7px]' : 'w-[5px] h-[5px]'
+                    } rounded-full border transition-colors ${
                       reached
                         ? 'bg-[#F36F21] border-white'
                         : 'bg-white border-neutral-400 group-hover:border-[#F36F21]'
                     }`}
                   />
-                  <span
-                    className={`mt-1.5 text-[10px] sm:text-[10.5px] vgm-tabular whitespace-nowrap transition-colors ${
-                      currentYear === tick.year
-                        ? 'font-semibold text-[#D95D14]'
-                        : reached
-                          ? 'text-[#17181A]'
-                          : 'text-[#7C828B] group-hover:text-[#17181A]'
-                    }`}
-                  >
-                    {tick.label}
-                  </span>
+                  {showLabel && (
+                    <span
+                      className={`mt-1.5 text-[9.5px] sm:text-[10.5px] vgm-tabular whitespace-nowrap transition-colors ${
+                        currentYear === tick.year
+                          ? 'font-semibold text-[#D95D14]'
+                          : reached
+                            ? 'text-[#17181A]'
+                            : 'text-[#7C828B] group-hover:text-[#17181A]'
+                      }`}
+                    >
+                      {tick.label}
+                    </span>
+                  )}
                 </button>
               );
             })}

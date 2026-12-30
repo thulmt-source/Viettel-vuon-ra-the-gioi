@@ -502,11 +502,13 @@ export const MARKET_TIMING: Record<string, { start: number; end: number }> = STO
 }, {});
 
 export interface TimelineTick {
+  id?: string;
   year: number;
   label: string;
   progress: number;
   launchedCount: number;
   tooltip: string;
+  showLabel?: boolean;
 }
 
 export const TIMELINE_TICKS: TimelineTick[] = [
@@ -515,8 +517,24 @@ export const TIMELINE_TICKS: TimelineTick[] = [
   { year: 2011, label: '2011', progress: 0.29, launchedCount: 3, tooltip: 'Khai trương Natcom (Haiti)' },
   { year: 2012, label: '2012', progress: 0.365, launchedCount: 4, tooltip: 'Khai trương Movitel (Mozambique)' },
   { year: 2013, label: '2013', progress: 0.44, launchedCount: 5, tooltip: 'Khai trương Telemor (Timor-Leste)' },
-  { year: 2014, label: '2014', progress: 0.60, launchedCount: 7, tooltip: 'Khai trương Nexttel (Cameroon) & Bitel (Peru)' },
-  { year: 2015, label: '2015', progress: 0.74, launchedCount: 9, tooltip: 'Khai trương Lumitel (Burundi) & Halotel (Tanzania)' },
-  { year: 2018, label: '2018', progress: 0.81, launchedCount: 10, tooltip: 'Khai trương Mytel (Myanmar)' },
-  { year: 2026, label: '2026', progress: 0.99, launchedCount: 10, tooltip: 'Cấp phép Cộng hòa Dominica · Khu vực phủ sóng 10+1' },
+  {
+    id: '2014-CM',
+    year: 2014,
+    label: '2014',
+    progress: 0.51,
+    launchedCount: 6,
+    tooltip: 'Tháng 9/2014: Khai trương Nexttel (Cameroon)',
+  },
+  {
+    id: '2014-PE',
+    year: 2014,
+    label: '10/2014',
+    progress: 0.59,
+    launchedCount: 7,
+    tooltip: '15/10/2014: Khai trương Bitel (Peru)',
+    showLabel: false,
+  },
+  { year: 2015, label: '2015', progress: 0.72, launchedCount: 9, tooltip: 'Khai trương Lumitel (Burundi) & Halotel (Tanzania)' },
+  { year: 2018, label: '2018', progress: 0.825, launchedCount: 10, tooltip: 'Khai trương Mytel (Myanmar)' },
+  { year: 2026, label: '2026', progress: 0.985, launchedCount: 10, tooltip: 'Cấp phép Cộng hòa Dominica · Khu vực phủ sóng 10+1' },
 ];
