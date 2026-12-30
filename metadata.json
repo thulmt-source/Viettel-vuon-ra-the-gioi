@@ -1,0 +1,6 @@
+{
+  "name": "Dữ liệu Mở rộng Viễn thông Quốc tế Viettel — Báo Nhân Dân",
+  "description": "Bộ dữ liệu kiểm chứng từ nguồn chính thức phục vụ xây dựng bản đồ tương tác về hành trình mở rộng mạng lưới viễn thông quốc tế của Viettel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

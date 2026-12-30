@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+/* Scoped styles for future Shorthand standalone embed compatibility */
+#viettel-global-map {
+  --vgm-red: #EE0033;
+  --vgm-red-hover: #D4002E;
+  --vgm-red-soft: #FDE2E8;
+  --vgm-red-dark: #B00026;
+  --vgm-dispute: #8A5360;
+  --vgm-ink: #14171A;
+  --vgm-ink-muted: #4E5660;
+  --vgm-ink-subtle: #6D7784;
+  --vgm-land: #FFFFFF;
+  --vgm-land-border: #C4CFD9;
+  --vgm-ocean-inner: #F4F7FA;
+  --vgm-ocean-outer: #DCE5EE;
+  --vgm-graticule: #CBD6E1;
+  --vgm-bg: #F6F7F8;
+
+  font-family: "Noto Sans", system-ui, -apple-system, sans-serif;
+  color: var(--vgm-ink);
+  background: transparent;
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+#viettel-global-map .vgm-serif {
+  font-family: "Noto Serif", Georgia, serif;
+}
+
+#viettel-global-map .vgm-sans {
+  font-family: "Noto Sans", system-ui, -apple-system, sans-serif;
+}
+
+#viettel-global-map .vgm-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp uniform vector strokes at every zoom level (never stretches or blurs) */
+#viettel-global-map .vgm-nonscaling {
+  vector-effect: non-scaling-stroke;
+}
+
+/* Subtle typography reveal */
+@keyframes vgmFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+#viettel-global-map .vgm-reveal {
+  animation: vgmFadeUp 0.36s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Soft concentric telecom ripple (GPU transform + opacity, anchored on SVG center) */
+@keyframes vgmRipple {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(3.1);
+    opacity: 0;
+  }
+}
+
+#viettel-global-map .vgm-ripple-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: vgmRipple 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+#viettel-global-map .vgm-ripple-ring--delay {
+  animation-delay: 1.4s;
+}
+
+@keyframes vgmRippleArrive {
+  0% {
+    transform: scale(0.45);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(3.4);
+    opacity: 0;
+  }
+}
+
+#viettel-global-map .vgm-ripple-arrival {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: vgmRippleArrive 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Gentle scroll hint */
+@keyframes vgmScrollLine {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0.9;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 0.9;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0.2;
+  }
+}
+
+#viettel-global-map .vgm-scroll-cue {
+  animation: vgmScrollLine 2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* Custom hairline range scrubber */
+#viettel-global-map input[type="range"].vgm-scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 24px;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+}
+
+#viettel-global-map input[type="range"].vgm-scrubber:focus-visible {
+  outline: 2px solid var(--vgm-red);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+#viettel-global-map input[type="range"].vgm-scrubber::-webkit-slider-runnable-track {
+  height: 2px;
+  background: transparent;
+}
+
+#viettel-global-map input[type="range"].vgm-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  background: var(--vgm-red);
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 1px 5px rgba(20, 23, 26, 0.28);
+  margin-top: -5.5px;
+  transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#viettel-global-map input[type="range"].vgm-scrubber::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+#viettel-global-map input[type="range"].vgm-scrubber::-moz-range-track {
+  height: 2px;
+  background: transparent;
+}
+
+#viettel-global-map input[type="range"].vgm-scrubber::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  background: var(--vgm-red);
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 1px 5px rgba(20, 23, 26, 0.28);
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  #viettel-global-map .vgm-ripple-ring,
+  #viettel-global-map .vgm-ripple-arrival,
+  #viettel-global-map .vgm-scroll-cue,
+  #viettel-global-map .vgm-reveal {
+    animation: none !important;
+  }
+}
+
+/* Popover refined scrollbar */
+#viettel-global-map .vgm-popover-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+#viettel-global-map .vgm-popover-scroll::-webkit-scrollbar-thumb {
+  background: rgba(20, 23, 26, 0.18);
+  border-radius: 999px;
+}

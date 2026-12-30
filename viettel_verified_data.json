@@ -1,0 +1,910 @@
+{
+  "dataset_name": "Hành trình mở rộng mạng lưới viễn thông quốc tế của Viettel",
+  "target_publication": "Báo Nhân Dân (Interactive Map - Giai đoạn nghiên cứu dữ liệu)",
+  "compiled_date": "2026-12-29",
+  "verification_policy": {
+    "allowed_sources_only": [
+      "Báo Nhân Dân (nhandan.vn, special.nhandan.vn, fr.nhandan.vn)",
+      "Cổng Thông tin điện tử Chính phủ / Báo Điện tử Chính phủ (baochinhphu.vn, en.baochinhphu.vn, tphcm.chinhphu.vn)",
+      "Thông tấn xã Việt Nam / VietnamPlus (vietnamplus.vn, en.vietnamplus.vn)",
+      "Cổng thông tin chính thức của Viettel / Viettel Global (viettel.com.vn)"
+    ],
+    "note_on_missing_fields": "Các trường có giá trị null hoặc trạng thái UNVERIFIED_FROM_ALLOWED_SOURCES biểu thị dữ liệu chưa được xác minh đầy đủ từ 4 nhóm nguồn chính thức được phép. Không suy diễn hoặc tự tạo số liệu.",
+    "note_on_coordinates": "Chưa gán tọa độ tâm/biên giới GeoJSON ở giai đoạn nghiên cứu dữ liệu này."
+  },
+  "portfolio_summary": {
+    "international_expansion_start_year": 2006,
+    "total_markets_licensed_or_contracted": 11,
+    "total_markets_commercially_launched": 10,
+    "markets_confirmed_normal_active_operations": 9,
+    "markets_under_shareholder_dispute_needs_verification": 1,
+    "markets_licensed_not_yet_launched": 1,
+    "number_one_market_share_count": 7,
+    "number_one_markets": [
+      "Campuchia",
+      "Lào",
+      "Haiti",
+      "Mozambique",
+      "Timor-Leste",
+      "Burundi",
+      "Myanmar"
+    ],
+    "financial_highlights": {
+      "overseas_revenue_2025_usd_billion": 3.34,
+      "overseas_revenue_2025_yoy_percent": 23.9,
+      "viettel_global_net_revenue_2025_vnd_billion": 44188,
+      "viettel_global_net_profit_2025_vnd_billion": 11273,
+      "overseas_revenue_h1_2026_usd_billion_min": 1.0,
+      "overseas_revenue_h1_2026_yoy_percent": 29.2,
+      "capital_recovery_rate_2024_percent": 86,
+      "capital_recovery_rate_2026_percent": 92,
+      "viettel_global_market_cap_aug_2026_usd_billion": 10
+    },
+    "evidence_urls": [
+      "https://www.vietnamplus.vn/20-nam-va-hanh-trinh-ruc-ro-cua-viettel-tren-truong-quoc-te-post1132863.vnp",
+      "https://www.vietnamplus.vn/tap-doan-viettel-dat-doanh-thu-ky-luc-hon-220-nghin-ty-trong-nam-2025-post1087485.vnp",
+      "https://nhandan.vn/viettel-global-dat-doanh-thu-va-loi-nhuan-cao-nhat-tu-truoc-den-nay-post940032.html",
+      "https://nhandan.vn/viettel-global-dat-cot-moc-moi-dung-dau-thi-phan-tai-79-quoc-gia-post811336.html",
+      "https://viettel.com.vn/vi/tin-tuc-va-su-kien/tin-tuc/viettel-danh-dau-20-nam-kinh-doanh-toan-cau-thanh-cong-ruc-ro/",
+      "https://viettel.com.vn/vi/tin-tuc-va-su-kien/tin-tuc/trong-10-thi-truong-dau-tu-viettel-dung-dau-tai-7-nuoc/"
+    ]
+  },
+  "markets_ordered_by_commercial_launch": [
+    {
+      "launch_order": 1,
+      "country_vi": "Campuchia",
+      "country_en": "Cambodia",
+      "iso_alpha2": "KH",
+      "continent": "Châu Á",
+      "subregion": "Đông Nam Á",
+      "brand_name": "Metfone",
+      "legal_entity": "Viettel Cambodia",
+      "investment_start_date": "2006",
+      "investment_start_precision": "year",
+      "license_date": null,
+      "license_date_note": "Chưa xác minh ngày/tháng cấp phép chính xác từ 4 nguồn được phép (các nguồn xác nhận bắt đầu đầu tư năm 2006, triển khai hạ tầng giai đoạn 2007-2008).",
+      "commercial_launch_date": "2009-02-19",
+      "commercial_launch_precision": "day",
+      "commercial_launch_verified_sources": 2,
+      "current_status_code": "ACTIVE",
+      "current_status_vi": "Đang hoạt động",
+      "market_rank": 1,
+      "metrics": {
+        "subscribers": "Hơn 9 triệu (theo tổng kết trước đó; mốc hơn 10 triệu năm 2026 chưa xác minh trực tiếp từ 4 nguồn được phép)",
+        "market_share_percent": null,
+        "market_share_note": "Giữ vị trí số 1 thị phần viễn thông Campuchia; con số cụ thể >45% di động và >60% băng rộng cố định chưa xác minh trực tiếp từ 4 nguồn được phép.",
+        "population_coverage_percent": null,
+        "coverage_note": "Phủ sóng 25/25 tỉnh thành; con số cụ thể 99% dân số chưa xác minh trực tiếp từ 4 nguồn được phép.",
+        "stats_period": "Giai đoạn 2024–2026"
+      },
+      "key_milestones_and_achievements": [
+        "Thị trường quốc tế đầu tiên của Viettel (mở màn hành trình Go Global năm 2006).",
+        "Khai trương mạng di động thương mại ngày 19/02/2009 tại Phnom Penh và 23 tỉnh, thành phố.",
+        "Vươn lên giữ vị trí số 1 thị phần viễn thông và công nghệ số tại Campuchia.",
+        "Được Bộ Bưu chính Viễn thông Campuchia xác định là 1 trong 3 nhà mạng tiên phong triển khai 5G.",
+        "Tháng 12/2026 khởi công Trung tâm Dữ liệu Ta Khmau tại tỉnh Kandal với tổng vốn hơn 60 triệu USD."
+      ],
+      "verification_flags": [
+        "UNVERIFIED_EXACT_LICENSE_DATE",
+        "UNVERIFIED_2026_EXACT_SUBSCRIBERS_AND_SHARE_PERCENT"
+      ],
+      "evidence_urls": [
+        {
+          "claim": "Bắt đầu đầu tư 2006, khai trương năm 2009, vị thế số 1 và hơn 9 triệu thuê bao",
+          "source": "Báo Nhân Dân",
+          "url": "https://nhandan.vn/chu-tich-nuoc-to-lam-tham-va-lam-viec-tai-cong-ty-vien-thong-metfone-post818956.html"
+        },
+        {
+          "claim": "Khai trương thương mại 19/02/2009 tại Campuchia",
+          "source": "Báo Điện tử Chính phủ",
+          "url": "https://baochinhphu.vn/viettel-mo-rong-thi-truong-tai-campuchia-10214126.htm"
+        },
+        {
+          "claim": "Một trong ba nhà mạng tiên phong triển khai 5G và chuyển dịch Techco",
+          "source": "VietnamPlus (TTXVN)",
+          "url": "https://www.vietnamplus.vn/thuc-day-hop-tac-khoa-hoc-cong-nghe-va-chuyen-doi-so-giua-viet-nam-va-campuchia-post1151736.vnp"
+        },
+        {
+          "claim": "Khởi công Trung tâm Dữ liệu hơn 60 triệu USD tại Campuchia (tháng 12/2026)",
+          "source": "VietnamPlus (TTXVN)",
+          "url": "https://www.vietnamplus.vn/viettel-campuchia-khoi-cong-trung-tam-du-lieu-hon-60-trieu-usd-post1155720.vnp"
+        },
+        {
+          "claim": "Tổng quan hành trình chinh phục thị trường quốc tế",
+          "source": "Viettel Official",
+          "url": "https://viettel.com.vn/vi/tin-tuc-va-su-kien/tin-tuc/hanh-trinh-chinh-phuc-thi-truong-quoc-te-cua-viettel/"
+        }
+      ]
+    },
+    {
+      "launch_order": 2,
+      "country_vi": "Lào",
+      "country_en": "Laos",
+      "iso_alpha2": "LA",
+      "continent": "Châu Á",
+      "subregion": "Đông Nam Á",
+      "brand_name": "Unitel",
+      "legal_entity": "Star Telecom (liên doanh Viettel Global và Lao Asia Telecom)",
+      "investment_start_date": "2008-04",
+      "investment_start_precision": "month",
+      "license_date": null,
+      "license_date_note": "Chưa xác minh ngày/tháng cấp phép đầu tư gốc từ 4 nguồn được phép (xác minh liên doanh Star Telecom đi vào hoạt động từ tháng 4/2008).",
+      "commercial_launch_date": "2009-10-16",
+      "commercial_launch_precision": "day",
+      "commercial_launch_verified_sources": 2,
+      "current_status_code": "ACTIVE",
+      "current_status_vi": "Đang hoạt động",
+      "market_rank": 1,
+      "metrics": {
+        "subscribers": "2,4 triệu (tháng 10/2014 - Báo Nhân Dân); con số ~3,6 triệu thuê bao di động gần đây chưa xác minh trực tiếp từ 4 nguồn được phép",
+        "market_share_percent": 57,
+        "market_share_note": "Chiếm khoảng 57% thị phần viễn thông tại Lào; ví điện tử U-money đạt hơn 1,6 triệu thuê bao đăng ký.",
+        "population_coverage_percent": 95,
+        "coverage_note": "Gần 10.000 trạm BTS (phủ sóng 95% dân số) và hơn 42.000–43.000 km cáp quang theo VietnamPlus (2026).",
+        "stats_period": "Tháng 9–10/2026 (VietnamPlus)"
+      },
+      "key_milestones_and_achievements": [
+        "Tháng 4/2008: Công ty liên doanh Star Telecom chính thức đi vào hoạt động.",
+        "Ngày 16/10/2009: Chính thức khai trương mạng viễn thông thương mại Unitel trên toàn lãnh thổ Lào.",
+        "Tháng 10/2014: Kỷ niệm 5 năm, đạt 2,4 triệu thuê bao và 49% thị phần.",
+        "Duy trì vị trí số 1 thị phần viễn thông Lào (~57%), đóng góp lớn vào chuyển đổi số và ngân sách nhà nước Lào.",
+        "9 tháng đầu năm 2026: Doanh thu tăng 25,2%, lợi nhuận tăng 6,8% so với cùng kỳ.",
+        "Tháng 10/2025: Ra mắt mảng Unitel Logistics hợp tác với Viettel Post."
+      ],
+      "verification_flags": [
+        "UNVERIFIED_EXACT_LICENSE_DATE",
+        "UNVERIFIED_2026_EXACT_MOBILE_SUBSCRIBERS"
+      ],
+      "evidence_urls": [
+        {
+          "claim": "Star Telecom hoạt động tháng 4/2008, khai trương Unitel 16/10/2009",
+          "source": "Báo Nhân Dân",
+          "url": "https://nhandan.vn/khai-truong-mang-vien-thong-unitel-voi-cam-ket-ket-noi-lam-giau-them-cuoc-song-post553635.html"
+        },
+        {
+          "claim": "Kỷ niệm 5 năm (10/2014): 2,4 triệu thuê bao, 49% thị phần",
+          "source": "Báo Nhân Dân",
+          "url": "https://nhandan.vn/ky-niem-nam-nam-khai-truong-mang-di-dong-unitel-post215815.html"
+        },
+        {
+          "claim": "Khai trương mạng viễn thông tại Lào 16/10/2009",
+          "source": "VietnamPlus (TTXVN)",
+          "url": "https://www.vietnamplus.vn/viettel-khai-truong-mang-vien-thong-tai-lao-post22096.vnp"
+        },
+        {
+          "claim": "57% thị phần, gần 10.000 BTS phủ sóng 95% dân số, U-money >1,6 triệu thuê bao, kết quả 9T/2026",
+          "source": "VietnamPlus (TTXVN)",
+          "url": "https://www.vietnamplus.vn/unitel-dau-an-hop-tac-vien-thong-ben-chat-giua-hai-nuoc-viet-nam-lao-post1140558.vnp"
+        }
+      ]
+    },
+    {
+      "launch_order": 3,
+      "country_vi": "Haiti",
+      "country_en": "Haiti",
+      "iso_alpha2": "HT",
+      "continent": "Châu Mỹ",
+      "subregion": "Caribe",
+      "brand_name": "Natcom",
+      "legal_entity": "National Telecom S.A (liên doanh Viettel 60% và đối tác Haiti 40%)",
+      "investment_start_date": "2010",
+      "investment_start_precision": "year",
+      "license_date": null,
+      "license_date_note": "Liên doanh/dự án được hình thành năm 2010 (VietnamPlus ghi mốc tháng 4/2010 sau thảm họa động đất tháng 1/2010); chưa xác minh ngày cấp phép cụ thể.",
+      "commercial_launch_date": "2011-09-07",
+      "commercial_launch_precision": "day",
+      "commercial_launch_verified_sources": 3,
+      "current_status_code": "ACTIVE",
+      "current_status_vi": "Đang hoạt động",
+      "market_rank": 1,
+      "metrics": {
+        "subscribers": null,
+        "subscribers_note": "Chưa xác minh tổng số thuê bao di động tuyệt đối năm 2026 từ 4 nguồn được phép (ghi nhận đạt 250.000 thuê bao sau 1 tháng thử nghiệm năm 2011).",
+        "market_share_percent": 53,
+        "market_share_note": "53% thị phần dịch vụ di động, vị trí số 1 tại Haiti (dấu mốc 15 năm, tháng 9/2026).",
+        "population_coverage_percent": null,
+        "coverage_note": "Vận hành hơn 2.800 trạm phát sóng và khoảng 4.500 km cáp quang, chiếm khoảng 90% hạ tầng cáp quang toàn quốc; chưa có tỷ lệ % phủ sóng dân số chính xác.",
+        "stats_period": "Tháng 9/2026 (Báo Nhân Dân)"
+      },
+      "key_milestones_and_achievements": [
+        "Giữ vững cam kết đầu tư sau trận động đất lịch sử năm 2010 dù nhiều tập đoàn nước ngoài rút lui.",
+        "Ngày 07/09/2011: Chính thức khai trương mạng viễn thông thương mại Natcom.",
+        "Sau 15 năm (09/2026): Đứng số 1 thị trường với 53% thị phần di động, vận hành >2.800 trạm phát sóng và ~90% hạ tầng cáp quang quốc gia.",
+        "Dự án đã chính thức hoàn vốn và mở rộng hệ sinh thái tài chính số (ví điện tử NatCash)."
+      ],
+      "verification_flags": [
+        "UNVERIFIED_EXACT_LICENSE_DATE",
+        "UNVERIFIED_2026_EXACT_SUBSCRIBERS",
+        "UNVERIFIED_POPULATION_COVERAGE_PERCENT"
+      ],
+      "evidence_urls": [
+        {
+          "claim": "15 năm Viettel tại Haiti: khai trương 07/09/2011, 53% thị phần, >2.800 trạm phát sóng, ~4.500 km (90%) cáp quang",
+          "source": "Báo Nhân Dân",
+          "url": "https://nhandan.vn/15-nam-viettel-tai-haiti-hanh-trinh-vuot-qua-nghich-canh-de-phat-trien-post987112.html"
+        },
+        {
+          "claim": "Khai trương Natcom 07/09/2011, liên doanh 2010, 250.000 thuê bao thử nghiệm",
+          "source": "VietnamPlus (TTXVN)",
+          "url": "https://www.vietnamplus.vn/viettel-bat-dau-cung-cap-dich-vu-vien-thong-o-haiti-post107353.vnp"
+        },
+        {
+          "claim": "Khai trương mạng Natcom tại Haiti",
+          "source": "Báo Điện tử Chính phủ",
+          "url": "https://baochinhphu.vn/viettel-khai-truong-mang-natcom-tai-haiti-102102227.htm"
+        },
+        {
+          "claim": "Đặc san về hành trình tại Haiti",
+          "source": "Báo Nhân Dân (Special)",
+          "url": "https://special.nhandan.vn/nhungkytichcuavienthongVietNam-onoitrangsong/index.html"
+        },
+        {
+          "claim": "Thông tin chính thức về Natcom",
+          "source": "Viettel Official",
+          "url": "https://viettel.com.vn/en/creating-a-digital-society/vien-thong/international-telecommunications/natcom/"
+        }
+      ]
+    },
+    {
+      "launch_order": 4,
+      "country_vi": "Mozambique",
+      "country_en": "Mozambique",
+      "iso_alpha2": "MZ",
+      "continent": "Châu Phi",
+      "subregion": "Đông Nam Phi",
+      "brand_name": "Movitel",
+      "legal_entity": "Movitel (liên doanh Viettel 70% và công ty SPI)",
+      "investment_start_date": "2010",
+      "investment_start_precision": "year",
+      "license_date": "2010-11",
+      "license_date_note": "Trúng thầu và được cấp phép năm 2010 (mốc tháng 11/2010 cần đối chiếu thêm văn bản gốc từ 4 nguồn được phép).",
+      "commercial_launch_date": "2012-05-15",
+      "commercial_launch_precision": "day",
+      "commercial_launch_note": "Lưu ý biên tập: Một số tài liệu thứ cấp ghi 10/05/2012 (có thể là mốc vận hành kỹ thuật); đa số nguồn báo chí chính thống Việt Nam ghi lễ khai trương thương mại ngày 15/05/2012.",
+      "commercial_launch_verified_sources": 1,
+      "current_status_code": "ACTIVE",
+      "current_status_vi": "Đang hoạt động",
+      "market_rank": 1,
+      "metrics": {
+        "subscribers": "11,7 triệu thuê bao (4 tháng đầu năm 2024)",
+        "market_share_percent": null,
+        "market_share_note": "Đứng số 1 thị phần viễn thông Mozambique từ tháng 5/2024 (vượt nhà mạng đứng thứ hai khoảng 100.000 thuê bao); chưa xác minh tỷ lệ % thị phần chính xác từ 4 nguồn được phép.",
+        "population_coverage_percent": null,
+        "coverage_note": "Hạ tầng phủ sóng rộng khắp vùng nông thôn, vùng sâu vùng xa; chưa xác minh tỷ lệ % phủ sóng dân số chính xác từ 4 nguồn được phép.",
+        "stats_period": "Tháng 5/2024 (Báo Nhân Dân)"
+      },
+      "key_milestones_and_achievements": [
+        "Thắng thầu giấy phép nhà mạng thứ 3 tại Mozambique năm 2010.",
+        "Tháng 5/2012: Chính thức khai trương thương mại mạng viễn thông Movitel.",
+        "Tháng 5/2024: Cán mốc 11,7 triệu thuê bao, chính thức vươn lên vị trí số 1 thị trường Mozambique — đưa số thị trường dẫn đầu của Viettel Global lên 7.",
+        "Ví điện tử e-Mola đạt gần 6 triệu thuê bao (tương đương 81% tổng thuê bao di động), doanh thu tăng 230% so với cùng kỳ (05/2024)."
+      ],
+      "verification_flags": [
+        "DISCREPANCY_LAUNCH_DAY_10_VS_15_MAY_2012",
+        "UNVERIFIED_EXACT_MARKET_SHARE_PERCENT",
+        "UNVERIFIED_POPULATION_COVERAGE_PERCENT",
+        "UNVERIFIED_2026_UPDATED_SUBSCRIBERS"
+      ],
+      "evidence_urls": [
+        {
+          "claim": "Tháng 5/2024 đạt 11,7 triệu thuê bao, vươn lên số 1 Mozambique; e-Mola gần 6 triệu thuê bao (81%)",
+          "source": "Báo Nhân Dân",
+          "url": "https://nhandan.vn/viettel-global-dat-cot-moc-moi-dung-dau-thi-phan-tai-79-quoc-gia-post811336.html"
+        },
+        {
+          "claim": "Thông tin dự án đầu tư và thành tựu Movitel",
+          "source": "VietnamPlus (TTXVN)",
+          "url": "https://www.vietnamplus.vn/dan-mozambique-ua-chuong-dich-vu-cua-viettel-post143965.vnp"
+        },
+        {
+          "claim": "Movitel là điểm sáng hợp tác Việt Nam - Mozambique",
+          "source": "VietnamPlus (TTXVN)",
+          "url": "https://en.vietnamplus.vn/movitel-becomes-bright-spot-in-vietnam-mozambique-cooperation-post255432.vnp"
+        },
+        {
+          "claim": "Thông tin chính thức về Movitel",
+          "source": "Viettel Official",
+          "url": "https://viettel.com.vn/en/creating-a-digital-society/vien-thong/international-telecommunications/movitel/"
+        }
+      ]
+    },
+    {
+      "launch_order": 5,
+      "country_vi": "Timor-Leste (Đông Timor)",
+      "country_en": "Timor-Leste",
+      "iso_alpha2": "TL",
+      "continent": "Châu Á",
+      "subregion": "Đông Nam Á",
+      "brand_name": "Telemor",
+      "legal_entity": "Viettel Timor-Leste",
+      "investment_start_date": "2012-08",
+      "investment_start_precision": "month",
+      "license_date": "2012",
+      "license_date_note": "Thành lập/cấp phép năm 2012 (VietnamPlus ghi tháng 8/2012); chưa xác minh ngày cấp phép cụ thể.",
+      "commercial_launch_date": "2013-07-10",
+      "commercial_launch_precision": "day",
+      "commercial_launch_note": "VietnamPlus xác nhận ngày 10/07/2013; Báo Nhân Dân xác nhận tháng 07/2013. Lưu ý tránh nhầm lẫn với một số tài liệu thứ cấp ngoài danh sách ghi tháng 03/2013.",
+      "commercial_launch_verified_sources": 2,
+      "current_status_code": "ACTIVE",
+      "current_status_vi": "Đang hoạt động",
+      "market_rank": 1,
+      "metrics": {
+        "subscribers": "Khoảng 400.000 thuê bao (giai đoạn đầu 2014 - Báo Nhân Dân)",
+        "market_share_percent": 54,
+        "market_share_note": "Cổng thông tin chính thức Viettel (viettel.com.vn) ghi nhận Telemor chiếm 54% thị phần, vị trí số 1 tại Timor-Leste (chưa xác định năm chốt số liệu cụ thể trong trích đoạn).",
+        "population_coverage_percent": 96,
+        "coverage_note": "Phủ sóng 96% dân số (Báo Nhân Dân, 2014); 4G phủ sóng toàn bộ 13/13 tỉnh thành (VietnamPlus).",
+        "stats_period": "2014 (Báo Nhân Dân); 54% thị phần chưa gắn năm cụ thể (viettel.com.vn)"
+      },
+      "key_milestones_and_achievements": [
+        "Tháng 7/2013: Chính thức khai trương mạng di động thương mại Telemor.",
+        "Chỉ sau 1 năm vươn lên giành vị trí số 1 thị phần và đạt ~400.000 thuê bao, phủ sóng 96% dân số (Báo Nhân Dân, 2014).",
+        "Cung cấp 4G phủ sóng 13/13 tỉnh thành và hỗ trợ chuyển đổi số, chính phủ điện tử cho Timor-Leste.",
+        "Ghi chú chưa xác minh từ 4 nguồn được phép: Thông tin khai trương thương mại 5G tháng 8/2025 chỉ xuất hiện ở nguồn báo chí ngoài danh sách."
+      ],
+      "verification_flags": [
+        "UNVERIFIED_EXACT_LICENSE_DATE",
+        "UNVERIFIED_2026_EXACT_SUBSCRIBERS",
+        "UNVERIFIED_5G_AUG_2025_FROM_ALLOWED_SOURCES",
+        "STATS_PERIOD_MISSING_FOR_54_PERCENT"
+      ],
+      "evidence_urls": [
+        {
+          "claim": "Thành lập 2012, khai trương tháng 7/2013, 400.000 thuê bao, phủ sóng 96% dân số",
+          "source": "Báo Nhân Dân",
+          "url": "https://nhandan.vn/viettel-doat-hai-danh-hieu-tai-giai-thuong-kinh-doanh-quoc-te-2014-post215345.html"
+        },
+        {
+          "claim": "Thành lập tháng 8/2012, khai trương 10/07/2013",
+          "source": "VietnamPlus (TTXVN)",
+          "url": "https://www.vietnamplus.vn/tang-cuong-quan-he-huu-nghi-truyen-thong-viet-nam-va-timor-leste-post1114847.vnp"
+        },
+        {
+          "claim": "Giữ vị trí số 1 với 54% thị phần tại Timor-Leste",
+          "source": "Viettel Official",
+          "url": "https://viettel.com.vn/vi/kien-tao-xa-hoi-so/vien-thong/vien-thong-quoc-te/telemor/"
+        },
+        {
+          "claim": "Hợp tác kinh tế và viễn thông Việt Nam - Timor-Leste",
+          "source": "Báo Điện tử Chính phủ",
+          "url": "https://baochinhphu.vn/viet-nam-san-sang-ho-tro-chia-se-kinh-nghiem-voi-timor-leste-trong-phat-trien-kinh-te-102260507185332582.htm"
+        }
+      ]
+    },
+    {
+      "launch_order": 6,
+      "country_vi": "Cameroon",
+      "country_en": "Cameroon",
+      "iso_alpha2": "CM",
+      "continent": "Châu Phi",
+      "subregion": "Trung Phi",
+      "brand_name": "Nexttel",
+      "legal_entity": "Viettel Cameroon S.A.R.L (liên doanh Viettel Global 70% và Bestcam 30%)",
+      "investment_start_date": "2012",
+      "investment_start_precision": "year",
+      "license_date": null,
+      "license_date_note": "Các nguồn thứ cấp ghi năm 2012; chưa xác minh ngày/tháng cấp phép gốc từ 4 nguồn được phép.",
+      "commercial_launch_date": "2014-09",
+      "commercial_launch_precision": "month",
+      "commercial_launch_note": "Cổng thông tin Viettel và VietnamPlus xác nhận khai trương tháng 09/2014. Ngày cụ thể 12/09/2014 chưa xác minh trực tiếp từ 4 nguồn được phép.",
+      "commercial_launch_verified_sources": 2,
+      "current_status_code": "DISPUTE_NEEDS_VERIFICATION",
+      "current_status_vi": "Từng khai trương — Cần kiểm chứng (có tranh chấp cổ đông kéo dài)",
+      "market_rank": null,
+      "metrics": {
+        "subscribers": "2 triệu thuê bao (tháng 5/2015, sau 9 tháng khai trương - VietnamPlus)",
+        "market_share_percent": null,
+        "market_share_note": "Chưa xác minh số thuê bao và thị phần giai đoạn 2020–2026 từ 4 nguồn được phép.",
+        "population_coverage_percent": null,
+        "coverage_note": "Chưa xác minh tỷ lệ phủ sóng hiện tại từ 4 nguồn được phép.",
+        "stats_period": "Tháng 5/2015 (VietnamPlus)"
+      },
+      "key_milestones_and_achievements": [
+        "Tháng 09/2014: Chính thức khai trương mạng di động Nexttel tại Cameroon.",
+        "Tháng 05/2015: Đạt mốc 2 triệu thuê bao và doanh thu gần 29 triệu USD sau 9 tháng kinh doanh.",
+        "Giành giải thưởng ASCOM 2015 cho nhà mạng cung cấp dịch vụ tốt nhất (theo Báo Điện tử Chính phủ).",
+        "Lưu ý rủi ro/tình trạng: Liên doanh phát sinh bất đồng, tranh chấp cổ đông kéo dài giữa Viettel Global (70%) và đối tác sở tại Bestcam (30%), đã cần sự trao đổi hỗ trợ ở cấp chính phủ hai nước. Chưa có bài viết cập nhật xác nhận tình trạng vận hành thực tế năm 2026 từ 4 nguồn được phép."
+      ],
+      "verification_flags": [
+        "UNVERIFIED_EXACT_LICENSE_DATE",
+        "UNVERIFIED_EXACT_LAUNCH_DAY",
+        "UNVERIFIED_CURRENT_OPERATIONAL_STATUS_2026",
+        "SHAREHOLDER_DISPUTE_FLAGGED",
+        "NO_RECENT_SUBSCRIBER_OR_SHARE_DATA"
+      ],
+      "evidence_urls": [
+        {
+          "claim": "Khai trương tháng 09/2014",
+          "source": "Viettel Official",
+          "url": "https://viettel.com.vn/vi/tin-tuc-va-su-kien/bao-cao/cong-bo-thong-tin-hoat-dong-san-xuat-kinh-doanh-nam-2019/"
+        },
+        {
+          "claim": "Khai trương tháng 09/2014",
+          "source": "VietnamPlus (TTXVN)",
+          "url": "https://en.vietnamplus.vn/viettel-targets-15-billion-usd-in-revenue-from-overseas-markets-post100917.vnp"
+        },
+        {
+          "claim": "2 triệu thuê bao và doanh thu gần 29 triệu USD sau 9 tháng",
+          "source": "VietnamPlus (TTXVN)",
+          "url": "https://www.vietnamplus.vn/sau-9-thang-viettel-dat-doanh-thu-gan-29-trieu-usd-tai-cameroon-post327425.vnp"
+        },
+        {
+          "claim": "Hợp tác Việt Nam - Cameroon và Viettel Cameroon",
+          "source": "Báo Điện tử Chính phủ",
+          "url": "https://baochinhphu.vn/viet-nam-muon-tang-cuong-hop-tac-nhieu-mat-voi-cameroon-102263483.htm"
+        }
+      ]
+    },
+    {
+      "launch_order": 7,
+      "country_vi": "Peru",
+      "country_en": "Peru",
+      "iso_alpha2": "PE",
+      "continent": "Châu Mỹ",
+      "subregion": "Nam Mỹ",
+      "brand_name": "Bitel",
+      "legal_entity": "Viettel Peru S.A.C",
+      "investment_start_date": "2011",
+      "investment_start_precision": "year",
+      "license_date": "2011",
+      "license_date_note": "Thắng thầu giấy phép băng tần 1.900 MHz năm 2011; năm 2012 giành thêm hợp đồng băng tần 900 MHz (VietnamPlus).",
+      "commercial_launch_date": "2014-10-15",
+      "commercial_launch_precision": "day",
+      "commercial_launch_verified_sources": 2,
+      "current_status_code": "ACTIVE",
+      "current_status_vi": "Đang hoạt động",
+      "market_rank": null,
+      "market_rank_note": "Nhóm dẫn đầu tại Peru (không nằm trong 7 thị trường giữ vị trí số 1 của Viettel Global).",
+      "metrics": {
+        "subscribers": "2,8 triệu thuê bao (cuối năm 2016 - Báo Nhân Dân)",
+        "subscribers_note": "Số liệu 10,1 triệu thuê bao / 23,2% thị phần năm 2025 xuất hiện ở tài liệu thứ cấp ngoài danh sách nguồn được phép → đánh dấu chưa xác minh.",
+        "market_share_percent": null,
+        "population_coverage_percent": 80,
+        "coverage_note": "Gần 80% dân số tại thời điểm khai trương (10/2014 - Báo Nhân Dân). Hạ tầng hiện tại có hơn 10.500 trạm phát sóng và hơn 27.000 km cáp quang (Viettel Official).",
+        "stats_period": "10/2014 và cuối 2016 (Báo Nhân Dân); hạ tầng gần đây (Viettel Official)"
+      },
+      "key_milestones_and_achievements": [
+        "Năm 2011: Thắng thầu giấy phép viễn thông dải tần 1.900 MHz tại Peru.",
+        "Ngày 15/10/2014: Khai trương mạng Bitel — nhà mạng duy nhất tại Peru triển khai hạ tầng \"3G Only\" ngay khi ra mắt, phủ sóng gần 80% dân số.",
+        "Cuối năm 2016: Đạt 2,8 triệu thuê bao và bắt đầu có lãi.",
+        "Duy trì hạ tầng hơn 10.500 trạm phát sóng và hơn 27.000 km cáp quang, tiếp tục triển khai 5G tại Peru."
+      ],
+      "verification_flags": [
+        "UNVERIFIED_EXACT_LICENSE_DATE",
+        "UNVERIFIED_2025_2026_SUBSCRIBERS_AND_SHARE_PERCENT"
+      ],
+      "evidence_urls": [
+        {
+          "claim": "Khai trương thương mại 15/10/2014, \"3G Only\", phủ sóng gần 80% dân số, >200.000 thuê bao thử nghiệm",
+          "source": "Báo Nhân Dân",
+          "url": "https://nhandan.vn/viettel-khai-truong-mang-bitel-tai-peru-post215798.html"
+        },
+        {
+          "claim": "Thắng thầu giấy phép 1.900 MHz (2011) và 900 MHz (2012)",
+          "source": "VietnamPlus (TTXVN)",
+          "url": "https://www.vietnamplus.vn/viet-nam-dung-thu-hai-ve-thi-phan-dien-thoai-di-dong-tai-peru-post305560.vnp"
+        },
+        {
+          "claim": "Hạ tầng >10.500 trạm phát sóng, >27.000 km cáp quang, đánh giá của Chủ tịch nước về Bitel và định hướng 5G",
+          "source": "Viettel Official",
+          "url": "https://viettel.com.vn/vi/tin-tuc-va-su-kien/tin-tuc/chu-tich-nuoc-danh-gia-viettel-peru-the-hien-nang-luc-viet-nam-tren-truong-quoc-te/"
+        },
+        {
+          "claim": "Bitel được khách hàng yêu thích nhất tại Peru",
+          "source": "Cổng TTĐT Chính phủ (TP.HCM)",
+          "url": "https://tphcm.chinhphu.vn/bitel-thuong-hieu-cua-viettel-tai-peru-duoc-khach-hang-yeu-thich-nhat-10119160.htm"
+        }
+      ]
+    },
+    {
+      "launch_order": 8,
+      "country_vi": "Burundi",
+      "country_en": "Burundi",
+      "iso_alpha2": "BI",
+      "continent": "Châu Phi",
+      "subregion": "Đông Phi",
+      "brand_name": "Lumitel",
+      "legal_entity": "Viettel Burundi",
+      "investment_start_date": "2013-01",
+      "investment_start_precision": "month",
+      "license_date": "2013-01",
+      "license_date_note": "Báo Nhân Dân và VietnamPlus cùng xác nhận được Chính phủ Burundi cấp phép từ tháng 01/2013.",
+      "commercial_launch_date": "2015-03",
+      "commercial_launch_precision": "month",
+      "commercial_launch_note": "Cổng thông tin Viettel xác nhận tháng 03/2015 (bắt đầu bán hàng/khai trương); VietnamPlus cũng đề cập mốc mở rộng toàn quốc tháng 05/2015 giữa khủng hoảng chính trị Burundi.",
+      "commercial_launch_verified_sources": 2,
+      "current_status_code": "ACTIVE",
+      "current_status_vi": "Đang hoạt động",
+      "market_rank": 1,
+      "metrics": {
+        "subscribers": null,
+        "subscribers_note": "Chưa xác minh con số thuê bao tuyệt đối cập nhật 2025–2026 từ 4 nguồn được phép.",
+        "market_share_percent": 54,
+        "market_share_note": "Mốc 54% thị phần được ghi nhận năm 2019 (tphcm.chinhphu.vn). Các mốc cao hơn (65%–67,5%) cần kiểm chứng lại kỳ thống kê trên văn bản gốc VietnamPlus.",
+        "population_coverage_percent": "95-97%",
+        "coverage_note": "Phủ sóng di động 95%–97% dân số và lãnh thổ; Internet tiếp cận hơn 50% dân số (VietnamPlus, 2025).",
+        "stats_period": "2019 (thị phần 54%); 2025 (vùng phủ sóng 95–97%)"
+      },
+      "key_milestones_and_achievements": [
+        "Tháng 01/2013: Nhận giấy phép hợp tác kinh doanh viễn thông tại Burundi.",
+        "Tháng 03–05/2015: Bắt đầu cung cấp dịch vụ và giữ vững thông tin liên lạc trong bối cảnh khủng hoảng chính trị tại Burundi.",
+        "Nhanh chóng vươn lên vị trí số 1 thị phần viễn thông tại Burundi.",
+        "Phủ sóng 95%–97% dân số/lãnh thổ, triển khai ví điện tử Lumicash và là doanh nghiệp đóng thuế lớn thứ 2 tại Burundi (VietnamPlus, 2025)."
+      ],
+      "verification_flags": [
+        "DISCREPANCY_LAUNCH_MONTH_MAR_VS_MAY_2015",
+        "UNVERIFIED_2025_2026_EXACT_SUBSCRIBERS",
+        "UNVERIFIED_2025_2026_EXACT_MARKET_SHARE_PERCENT"
+      ],
+      "evidence_urls": [
+        {
+          "claim": "Cấp phép tháng 01/2013 tại Burundi",
+          "source": "Báo Nhân Dân",
+          "url": "https://nhandan.vn/vung-vang-vuon-den-vi-the-nha-dau-tu-toan-cau-post914828.html"
+        },
+        {
+          "claim": "Khai trương tháng 03/2015",
+          "source": "Viettel Official",
+          "url": "https://viettel.com.vn/vi/tin-tuc-va-su-kien/bao-cao/cong-bo-thong-tin-hoat-dong-san-xuat-kinh-doanh-nam-2019/"
+        },
+        {
+          "claim": "Cấp phép 01/2013, vượt khủng hoảng 05/2015, phủ sóng 95–97% dân số, đóng thuế lớn thứ 2",
+          "source": "VietnamPlus (TTXVN)",
+          "url": "https://www.vietnamplus.vn/diem-sang-trong-quan-he-huu-nghi-hop-tac-giua-viet-nam-va-burundi-post1024420.vnp"
+        },
+        {
+          "claim": "Đứng số 1 thị phần Burundi (54% năm 2019)",
+          "source": "Cổng TTĐT Chính phủ (TP.HCM)",
+          "url": "https://tphcm.chinhphu.vn/lumitel-cua-viettel-dung-so-1-thi-phan-vien-thong-burundi-10118844.htm"
+        },
+        {
+          "claim": "Tổng thống Burundi đánh giá cao Lumitel",
+          "source": "Báo Điện tử Chính phủ",
+          "url": "https://baochinhphu.vn/tong-thong-burundi-burundi-rat-mong-muon-hoc-hoi-kinh-nghiem-cua-viet-nam-102260913162220433.htm"
+        }
+      ]
+    },
+    {
+      "launch_order": 9,
+      "country_vi": "Tanzania",
+      "country_en": "Tanzania",
+      "iso_alpha2": "TZ",
+      "continent": "Châu Phi",
+      "subregion": "Đông Phi",
+      "brand_name": "Halotel",
+      "legal_entity": "Viettel Tanzania",
+      "investment_start_date": "2014",
+      "investment_start_precision": "year",
+      "license_date": "2014",
+      "license_date_note": "Được chấp thuận đầu tư/cấp phép năm 2014; con số vốn 736 triệu USD và ngày cụ thể cần đối chiếu thêm từ văn bản gốc 4 nguồn được phép.",
+      "commercial_launch_date": "2015-10",
+      "commercial_launch_precision": "month",
+      "commercial_launch_note": "Viettel Official xác nhận khai trương tháng 10/2015; ngày cụ thể 15/10/2015 được nêu ở nguồn ngoài danh sách nên tạm lưu độ chính xác cấp tháng.",
+      "commercial_launch_verified_sources": 1,
+      "current_status_code": "ACTIVE",
+      "current_status_vi": "Đang hoạt động",
+      "market_rank": null,
+      "market_rank_note": "Nhà mạng trụ cột tại Tanzania (không nằm trong 7 thị trường giữ vị trí số 1 của Viettel Global).",
+      "metrics": {
+        "subscribers": "Gần 20 triệu khách hàng (2026 - Báo Nhân Dân)",
+        "market_share_percent": 16.5,
+        "market_share_note": "16,5% thị phần di động tại Tanzania (năm 2026, Báo Nhân Dân).",
+        "population_coverage_percent": null,
+        "coverage_note": "Gần 10.000 trạm phát sóng các công nghệ (2026); chưa xác minh tỷ lệ % phủ sóng dân số chính xác từ 4 nguồn được phép.",
+        "stats_period": "Năm 2026 (Báo Nhân Dân)"
+      },
+      "key_milestones_and_achievements": [
+        "Năm 2014: Được Chính phủ Tanzania chấp thuận dự án đầu tư viễn thông.",
+        "Tháng 10/2015: Chính thức khai trương mạng di động Halotel.",
+        "Năm 2026: Phục vụ gần 20 triệu khách hàng, chiếm 16,5% thị phần di động với gần 10.000 trạm phát sóng các công nghệ.",
+        "Doanh thu dịch vụ tăng trưởng ổn định >20%/năm từ năm 2024; ví điện tử HaloPesa tăng trưởng bình quân 50%/năm; đang triển khai 5G."
+      ],
+      "verification_flags": [
+        "UNVERIFIED_EXACT_LAUNCH_DAY_FROM_ALLOWED_SOURCES",
+        "UNVERIFIED_EXACT_LICENSE_DATE",
+        "UNVERIFIED_POPULATION_COVERAGE_PERCENT"
+      ],
+      "evidence_urls": [
+        {
+          "claim": "Năm 2026: gần 20 triệu khách hàng, 16,5% thị phần, gần 10.000 trạm phát sóng, tăng trưởng >20%/năm, HaloPesa +50%/năm, triển khai 5G",
+          "source": "Báo Nhân Dân",
+          "url": "https://nhandan.vn/halotel-5g-thuc-day-so-hoa-va-hop-tac-viet-nam-tanzania-post993943.html"
+        },
+        {
+          "claim": "Khai trương tháng 10/2015",
+          "source": "Viettel Official",
+          "url": "https://viettel.com.vn/vi/tin-tuc-va-su-kien/bao-cao/cong-bo-thong-tin-hoat-dong-san-xuat-kinh-doanh-nam-2019/"
+        }
+      ]
+    },
+    {
+      "launch_order": 10,
+      "country_vi": "Myanmar",
+      "country_en": "Myanmar",
+      "iso_alpha2": "MM",
+      "continent": "Châu Á",
+      "subregion": "Đông Nam Á",
+      "brand_name": "Mytel",
+      "legal_entity": "Telecom International Myanmar (liên doanh Viettel Global, Star High và MNTH)",
+      "investment_start_date": "2016",
+      "investment_start_precision": "year",
+      "license_date": "2017",
+      "license_date_note": "VietnamPlus xác nhận quá trình nhận giấy phép giai đoạn 2016–2017; ngày cụ thể 12/01/2017 chỉ xuất hiện ở nguồn ngoài danh sách nên chưa ghi cấp ngày.",
+      "commercial_launch_date": "2018-06-09",
+      "commercial_launch_precision": "day",
+      "commercial_launch_verified_sources": 2,
+      "current_status_code": "ACTIVE",
+      "current_status_vi": "Đang hoạt động",
+      "market_rank": 1,
+      "metrics": {
+        "subscribers": "11,2 triệu thuê bao (2021 - VietnamPlus); con số gần 16 triệu thuê bao giai đoạn gần đây chưa xác minh trực tiếp từ 4 nguồn được phép",
+        "market_share_percent": 31.5,
+        "market_share_note": "Vươn lên số 1 thị trường Myanmar với 31,5% thị phần năm 2021 (VietnamPlus). Viettel Official hiện tiếp tục xác nhận Mytel đứng số 1 (tỷ lệ % mới hơn chưa rõ năm chốt).",
+        "population_coverage_percent": null,
+        "coverage_note": "Là mạng đầu tiên triển khai 4G trên phạm vi toàn quốc ngay khi khai trương (06/2018).",
+        "stats_period": "2021 (31,5% / 11,2 triệu - VietnamPlus)"
+      },
+      "key_milestones_and_achievements": [
+        "Là thị trường quốc tế thứ 10 khai trương thương mại của Viettel.",
+        "Ngày 09/06/2018: Chính thức khai trương mạng di động Mytel — nhà mạng đầu tiên tại Myanmar triển khai 4G toàn quốc ngay từ ngày đầu.",
+        "Chỉ sau 10 ngày khai trương đã đạt hơn 1 triệu thuê bao (tốc độ kỷ lục của Viettel).",
+        "Sau 8 tháng đạt gần 5,2 triệu thuê bao (14% thị phần); tháng 6/2020 vượt 10 triệu thuê bao.",
+        "Năm 2021: Chính thức vươn lên số 1 thị trường với 31,5% thị phần (~11,2 triệu thuê bao)."
+      ],
+      "verification_flags": [
+        "UNVERIFIED_EXACT_LICENSE_DAY",
+        "UNVERIFIED_2025_2026_EXACT_SUBSCRIBERS_AND_SHARE_PERCENT"
+      ],
+      "evidence_urls": [
+        {
+          "claim": "Khai trương 09/06/2018, thị trường quốc tế thứ 10, triển khai 4G toàn quốc ngay từ ngày đầu",
+          "source": "Báo Điện tử Chính phủ",
+          "url": "https://baochinhphu.vn/viettel-khai-truong-mang-di-dong-quoc-te-thu-10-tai-myanmar-102240026.htm"
+        },
+        {
+          "claim": "Đạt 1 triệu thuê bao sau 10 ngày khai trương",
+          "source": "VietnamPlus (TTXVN)",
+          "url": "https://www.vietnamplus.vn/tap-doan-viettel-bao-lai-o-hau-het-cac-thi-truong-quoc-te-post512045.vnp"
+        },
+        {
+          "claim": "Năm 2021 vươn lên dẫn đầu với 31,5% thị phần (~11,2 triệu thuê bao)",
+          "source": "VietnamPlus (TTXVN)",
+          "url": "https://www.vietnamplus.vn/tap-doan-viettel-dat-doanh-thu-274-nghin-ty-dong-trong-nam-2021-post767215.vnp"
+        },
+        {
+          "claim": "Xác nhận vị thế số 1 tại Myanmar",
+          "source": "Viettel Official",
+          "url": "https://viettel.com.vn/vi/kien-tao-xa-hoi-so/vien-thong/vien-thong-quoc-te/mytel/"
+        }
+      ]
+    }
+  ],
+  "markets_licensed_not_yet_launched": [
+    {
+      "sequence_number": 11,
+      "country_vi": "Cộng hòa Dominica",
+      "country_en": "Dominican Republic",
+      "iso_alpha2": "DO",
+      "continent": "Châu Mỹ",
+      "subregion": "Caribe",
+      "brand_name": null,
+      "brand_name_note": "Chưa công bố tên thương hiệu thương mại.",
+      "legal_entity": "Viettel Dominicana S.A.S.",
+      "bid_win_date": "2026-08-19",
+      "investment_start_date": "2026-08-19",
+      "investment_start_precision": "day",
+      "license_date": "2026-11-16",
+      "license_date_precision": "day",
+      "license_note": "Ngày 19/08/2026 trúng thầu theo Nghị quyết số 073-2026 của INDOTEL (240 MHz phổ tần băng 700 MHz, 2300 MHz và C-Band, thời hạn 20 năm). Tháng 11/2026 (ngày 16/11/2026 theo VietnamPlus/Báo Chính phủ), Viettel Dominicana S.A.S. ký hợp đồng nhượng quyền viễn thông chính thức với INDOTEL.",
+      "commercial_launch_date": null,
+      "current_status_code": "LICENSED_PRE_LAUNCH",
+      "current_status_vi": "Đã trúng thầu & ký hợp đồng nhượng quyền — Chưa khai trương thương mại",
+      "market_rank": null,
+      "metrics": {
+        "subscribers": null,
+        "market_share_percent": null,
+        "population_coverage_percent": null,
+        "stats_period": "Chưa phát sinh dữ liệu thương mại (tính đến 29/12/2026)"
+      },
+      "key_milestones_and_achievements": [
+        "19/08/2026: Viettel Global trúng thầu quyền sử dụng 240 MHz phổ tần (700 MHz, 2300 MHz, C-Band) thời hạn 20 năm tại Cộng hòa Dominica — đánh dấu thị trường quốc tế thứ 11 và thứ 3 tại châu Mỹ.",
+        "Tháng 11/2026: Pháp nhân Viettel Dominicana S.A.S. ký hợp đồng nhượng quyền viễn thông chính thức với Viện Viễn thông Cộng hòa Dominica (INDOTEL)."
+      ],
+      "verification_flags": [
+        "NOT_YET_COMMERCIALLY_LAUNCHED",
+        "BRAND_NAME_NOT_ANNOUNCED"
+      ],
+      "evidence_urls": [
+        {
+          "claim": "Trúng thầu 240 MHz phổ tần theo Nghị quyết 073-2026 ngày 19/08/2026, thị trường thứ 11",
+          "source": "Báo Nhân Dân",
+          "url": "https://nhandan.vn/viettel-trung-thau-cung-cap-dich-vu-vien-thong-tai-cong-hoa-dominica-post983385.html"
+        },
+        {
+          "claim": "Trúng thầu cung cấp dịch vụ viễn thông tại Cộng hòa Dominica",
+          "source": "Báo Điện tử Chính phủ",
+          "url": "https://baochinhphu.vn/viettel-trung-thau-cung-cap-dich-vu-vien-thong-tai-cong-hoa-dominica-10226082117345016.htm"
+        },
+        {
+          "claim": "Tháng 8/2026 chạm mốc 11 thị trường quốc tế",
+          "source": "VietnamPlus (TTXVN)",
+          "url": "https://www.vietnamplus.vn/viettel-cham-moc-11-thi-truong-quoc-te-mo-rong-dau-an-viet-nam-toi-chau-my-post1131571.vnp"
+        },
+        {
+          "claim": "Tháng 11/2026 Viettel Dominicana S.A.S. ký hợp đồng nhượng quyền viễn thông với INDOTEL",
+          "source": "VietnamPlus (TTXVN)",
+          "url": "https://www.vietnamplus.vn/viettel-global-duoc-cap-phep-kinh-doanh-vien-thong-tai-cong-hoa-dominica-post1148906.vnp"
+        },
+        {
+          "claim": "Xác nhận mở rộng tới 11 thị trường nước ngoài",
+          "source": "Báo Điện tử Chính phủ (EN)",
+          "url": "https://en.baochinhphu.vn/viettel-expands-operation-to-11-foreign-markets-111261119160009158.htm"
+        }
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2006",
+      "type": "investment",
+      "country_vi": "Campuchia",
+      "event": "Viettel bắt đầu hành trình đầu tư viễn thông ra nước ngoài tại Campuchia."
+    },
+    {
+      "date": "2008-04",
+      "type": "investment",
+      "country_vi": "Lào",
+      "event": "Công ty liên doanh Star Telecom (Unitel) tại Lào chính thức đi vào hoạt động."
+    },
+    {
+      "date": "2009-02-19",
+      "type": "launch",
+      "country_vi": "Campuchia",
+      "event": "Khai trương thương mại mạng Metfone — thị trường nước ngoài đầu tiên của Viettel."
+    },
+    {
+      "date": "2009-10-16",
+      "type": "launch",
+      "country_vi": "Lào",
+      "event": "Khai trương thương mại mạng Unitel tại Lào."
+    },
+    {
+      "date": "2010",
+      "type": "investment_license",
+      "country_vi": "Haiti",
+      "event": "Giữ cam kết đầu tư sau trận động đất lịch sử và thành lập liên doanh Natcom tại Haiti."
+    },
+    {
+      "date": "2010",
+      "type": "investment_license",
+      "country_vi": "Mozambique",
+      "event": "Trúng thầu giấy phép nhà mạng thứ 3 tại Mozambique (liên doanh Movitel)."
+    },
+    {
+      "date": "2011",
+      "type": "license",
+      "country_vi": "Peru",
+      "event": "Thắng thầu giấy phép cung cấp dịch vụ di động dải tần 1.900 MHz tại Peru."
+    },
+    {
+      "date": "2011-09-07",
+      "type": "launch",
+      "country_vi": "Haiti",
+      "event": "Khai trương thương mại mạng Natcom — thị trường đầu tiên tại châu Mỹ."
+    },
+    {
+      "date": "2012",
+      "type": "investment_license",
+      "country_vi": "Timor-Leste",
+      "event": "Thành lập công ty Viettel Timor-Leste (Telemor) và triển khai đầu tư (tháng 8/2012)."
+    },
+    {
+      "date": "2012",
+      "type": "investment",
+      "country_vi": "Cameroon",
+      "event": "Bắt đầu quá trình đầu tư/chuẩn bị gia nhập thị trường Cameroon (Nexttel)."
+    },
+    {
+      "date": "2012-05-15",
+      "type": "launch",
+      "country_vi": "Mozambique",
+      "event": "Khai trương thương mại mạng Movitel — thị trường đầu tiên tại châu Phi (lưu ý một số tài liệu thứ cấp ghi 10/05/2012)."
+    },
+    {
+      "date": "2013-01",
+      "type": "license",
+      "country_vi": "Burundi",
+      "event": "Chính phủ Burundi cấp phép hợp tác kinh doanh viễn thông cho Viettel (Lumitel)."
+    },
+    {
+      "date": "2013-07-10",
+      "type": "launch",
+      "country_vi": "Timor-Leste",
+      "event": "Khai trương thương mại mạng Telemor tại Timor-Leste."
+    },
+    {
+      "date": "2014",
+      "type": "investment_license",
+      "country_vi": "Tanzania",
+      "event": "Chính phủ Tanzania chấp thuận dự án đầu tư viễn thông của Viettel (Halotel)."
+    },
+    {
+      "date": "2014-09",
+      "type": "launch",
+      "country_vi": "Cameroon",
+      "event": "Khai trương thương mại mạng Nexttel tại Cameroon."
+    },
+    {
+      "date": "2014-10-15",
+      "type": "launch",
+      "country_vi": "Peru",
+      "event": "Khai trương thương mại mạng Bitel tại Peru với mô hình hạ tầng \"3G Only\"."
+    },
+    {
+      "date": "2015-03",
+      "type": "launch",
+      "country_vi": "Burundi",
+      "event": "Bắt đầu cung cấp dịch vụ Lumitel tại Burundi (mở rộng mạnh trong giai đoạn tháng 5/2015)."
+    },
+    {
+      "date": "2015-10",
+      "type": "launch",
+      "country_vi": "Tanzania",
+      "event": "Khai trương thương mại mạng Halotel tại Tanzania."
+    },
+    {
+      "date": "2017",
+      "type": "license",
+      "country_vi": "Myanmar",
+      "event": "Liên doanh Mytel hoàn tất cấp phép triển khai dịch vụ viễn thông tại Myanmar."
+    },
+    {
+      "date": "2018-06-09",
+      "type": "launch",
+      "country_vi": "Myanmar",
+      "event": "Khai trương thương mại mạng Mytel — thị trường quốc tế thứ 10, triển khai 4G toàn quốc ngay ngày đầu."
+    },
+    {
+      "date": "2021",
+      "type": "milestone",
+      "country_vi": "Myanmar",
+      "event": "Mytel vươn lên số 1 thị phần viễn thông Myanmar (31,5%, ~11,2 triệu thuê bao)."
+    },
+    {
+      "date": "2024-05",
+      "type": "milestone",
+      "country_vi": "Mozambique",
+      "event": "Movitel cán mốc 11,7 triệu thuê bao, vươn lên số 1 thị trường Mozambique — thị trường thứ 7 Viettel Global giữ ngôi đầu."
+    },
+    {
+      "date": "2025",
+      "type": "milestone",
+      "country_vi": "Toàn cầu",
+      "event": "Doanh thu khối thị trường nước ngoài đạt 3,34 tỷ USD (+23,9%); Viettel Global đạt doanh thu thuần kỷ lục 44.188 tỷ đồng."
+    },
+    {
+      "date": "2026-08-19",
+      "type": "bid_win",
+      "country_vi": "Cộng hòa Dominica",
+      "event": "Viettel Global trúng thầu 240 MHz phổ tần 4G/5G (20 năm) theo Nghị quyết 073-2026 của INDOTEL — đánh dấu thị trường quốc tế thứ 11."
+    },
+    {
+      "date": "2026-09",
+      "type": "milestone",
+      "country_vi": "Haiti",
+      "event": "Natcom kỷ niệm 15 năm hoạt động, giữ vị trí số 1 với 53% thị phần di động và ~90% hạ tầng cáp quang Haiti."
+    },
+    {
+      "date": "2026-11-16",
+      "type": "license",
+      "country_vi": "Cộng hòa Dominica",
+      "event": "Viettel Dominicana S.A.S. ký hợp đồng nhượng quyền viễn thông chính thức với INDOTEL."
+    },
+    {
+      "date": "2026-12",
+      "type": "milestone",
+      "country_vi": "Campuchia",
+      "event": "Metfone khởi công Trung tâm Dữ liệu Ta Khmau với tổng vốn hơn 60 triệu USD."
+    }
+  ]
+}
